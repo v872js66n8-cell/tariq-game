@@ -2,59 +2,65 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>فتح الأقاليم: طارق بن زياد — ملحمة القادة 3D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>فتح الأقاليم: طارق بن زياد — ملحمة القادة</title>
   <style>
     :root {
-      --bg: #070e14; --panel: #101b24; --panel2: #182836;
+      --bg: #070d12; --panel: #101a22; --panel2: #172531;
       --gold: #d4af37; --text: #f5f1e6; --muted: #a6b7c4;
-      --player: #2d8a56; --enemy: #a63434; --neutral: #465866;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-    html, body { margin:0; padding:0; width:100%; height:100%; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Tahoma,sans-serif; overflow:hidden; }
-    #app { display:flex; flex-direction:column; width:100vw; height:100vh; }
+    html, body { margin:0; padding:0; width:100%; height:100dvh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Tahoma,sans-serif; overflow:hidden; }
+    #app { display:flex; flex-direction:column; width:100%; height:100dvh; }
     header {
-      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
-      padding:7px 12px; background:var(--panel); border-bottom:1px solid rgba(255,255,255,.1); font-size:12px;
+      display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:nowrap; overflow-x:auto;
+      padding:6px 10px; background:var(--panel); border-bottom:1px solid rgba(255,255,255,.12); font-size:12px; flex-shrink:0;
     }
-    .pills { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-    .pill { background:var(--panel2); padding:4px 9px; border-radius:999px; border:1px solid rgba(212,175,55,.28); }
-    button { background:var(--panel2); color:var(--text); border:1px solid rgba(255,255,255,.18); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .pills { display:flex; gap:5px; align-items:center; flex-shrink:0; }
+    .pill { background:var(--panel2); padding:4px 8px; border-radius:999px; border:1px solid rgba(212,175,55,.28); white-space:nowrap; }
+    button { background:var(--panel2); color:var(--text); border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
     button.gold { background:var(--gold); color:#111; border-color:var(--gold); }
-    button.danger { background:#8a2424; border-color:#d45; }
-    button.ok { background:#1f6f41; border-color:#44c279; }
-    button:disabled { opacity:.45; cursor:not-allowed; }
-    select { background:var(--panel2); color:var(--text); border:1px solid rgba(212,175,55,.4); border-radius:8px; padding:5px 8px; font-size:12px; }
+    button.danger { background:#8f2222; border-color:#e05656; }
+    button.ok { background:#1e7343; border-color:#49cf82; }
+    button:disabled { opacity:.42; cursor:not-allowed; }
+    select { background:var(--panel2); color:var(--text); border:1px solid rgba(212,175,55,.45); border-radius:8px; padding:5px 7px; font-size:12px; max-width:170px; }
 
-    #main { display:flex; flex:1; min-height:0; }
-    #side { width:276px; max-width:42vw; background:var(--panel); border-left:1px solid rgba(255,255,255,.1); padding:9px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; }
-    .card { background:var(--panel2); border-radius:10px; padding:9px; border:1px solid rgba(255,255,255,.08); }
-    .card h3 { margin:0 0 6px; font-size:14px; color:var(--gold); }
-    .row { display:flex; justify-content:space-between; font-size:12px; margin:3px 0; color:var(--muted); }
+    #main { display:flex; flex:1; min-height:0; width:100%; }
+    #side { width:250px; flex-shrink:0; background:var(--panel); border-left:1px solid rgba(255,255,255,.1); padding:8px; display:flex; flex-direction:column; gap:7px; overflow-y:auto; }
+    .card { background:var(--panel2); border-radius:10px; padding:8px; border:1px solid rgba(255,255,255,.08); }
+    .card h3 { margin:0 0 5px; font-size:13px; color:var(--gold); }
+    .row { display:flex; justify-content:space-between; font-size:11.5px; margin:2.5px 0; color:var(--muted); }
     .row strong { color:var(--text); }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:6px; }
     .full { grid-column:1 / -1; }
 
-    #mapWrap { position:relative; flex:1; overflow:hidden; background:#091a26; touch-action:none; }
+    #mapWrap { position:relative; flex:1; min-width:0; height:100%; overflow:hidden; background:#091a26; touch-action:none; }
     canvas { width:100%; height:100%; display:block; }
-    .mapHud { position:absolute; bottom:10px; left:10px; display:flex; gap:6px; z-index:4; }
-    .hint { position:absolute; bottom:10px; right:10px; background:rgba(16,27,36,.9); padding:6px 10px; border-radius:8px; font-size:11px; border:1px solid rgba(255,255,255,.14); }
+    .mapHud { position:absolute; bottom:8px; left:8px; display:flex; gap:5px; z-index:4; }
+    .hint { position:absolute; bottom:8px; right:8px; background:rgba(16,26,34,.92); padding:5px 9px; border-radius:8px; font-size:10.5px; border:1px solid rgba(255,255,255,.14); }
 
-    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; z-index:30; padding:12px; }
+    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.84); display:none; align-items:center; justify-content:center; z-index:40; padding:8px; }
     .backdrop.show { display:flex; }
-    .modal { width:min(720px,100%); background:var(--panel); border:1px solid rgba(212,175,55,.45); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:9px; }
-    #battleCanvas { width:100%; height:250px; border-radius:10px; background:#142219; border:1px solid rgba(255,255,255,.15); display:block; }
-    .tactics { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-    .log { background:var(--panel2); border-radius:8px; padding:8px; font-size:12px; color:var(--muted); min-height:38px; }
+    .modal { width:min(820px,100%); max-height:96dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(212,175,55,.5); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    #battleCanvas { width:100%; height:min(50dvh,320px); border-radius:10px; background:#0d1419; border:1px solid rgba(255,255,255,.18); display:block; }
+    .tactics { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+    .log { background:var(--panel2); border-radius:8px; padding:7px 9px; font-size:12px; color:var(--text); min-height:36px; border-right:3px solid var(--gold); }
     .targets { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; max-height:170px; overflow-y:auto; }
-    .targets button.active { border-color:var(--gold); background:rgba(212,175,55,.22); }
+    .targets button.active { border-color:var(--gold); background:rgba(212,175,55,.24); }
+
+    @media (max-width: 700px) and (orientation: portrait) {
+      #main { flex-direction:column; }
+      #side { width:100%; max-height:34dvh; border-left:none; border-top:1px solid rgba(255,255,255,.12); }
+      .grid2 { grid-template-columns:repeat(4,1fr); }
+      .grid2 .full { grid-column:span 2; }
+    }
   </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong>فتح الأقاليم: طارق بن زياد</strong>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <strong>طارق بن زياد</strong>
       <select id="leaderSelect" title="اختر قائدك">
         <option value="tariq">طارق بن زياد (التفاف +3)</option>
         <option value="napoleon">نابليون (هجوم كاسح +3)</option>
@@ -62,12 +68,13 @@
         <option value="caesar">يوليوس قيصر (صد وتماسك +3)</option>
         <option value="ayyubid">الأيوبيون (توازن وحصار +3)</option>
       </select>
+      <button id="soundBtn">🔊 صوت</button>
     </div>
     <div class="pills">
       <span class="pill">ذهب: <strong id="goldEl">180</strong></span>
       <span class="pill">أقاليم: <strong id="ownedEl">2/12</strong></span>
-      <span class="pill">حلفاؤك: <strong id="allyEl">الأيوبيون</strong></span>
-      <span class="pill">الدور: <strong id="turnEl">1</strong></span>
+      <span class="pill">حلفاء: <strong id="allyEl">1</strong></span>
+      <span class="pill">دور: <strong id="turnEl">1</strong></span>
       <button class="gold" id="endTurnBtn">إنهاء الدور</button>
       <button id="resetBtn">إعادة</button>
     </div>
@@ -77,20 +84,20 @@
     <aside id="side">
       <div class="card">
         <h3 id="cName">طنجة</h3>
-        <div class="row"><span>المالك / القائد</span><strong id="cOwner">لك</strong></div>
+        <div class="row"><span>القائد</span><strong id="cOwner">لك</strong></div>
         <div class="row"><span>الجنود</span><strong id="cTroops">22</strong></div>
-        <div class="row"><span>دخل الذهب/دور</span><strong id="cIncome">+25</strong></div>
+        <div class="row"><span>الدخل</span><strong id="cIncome">+25</strong></div>
         <div class="row"><span>التحصين</span><strong id="cFort">متوسط</strong></div>
         <div class="grid2">
-          <button class="gold" id="recruitBtn">تجنيد (+7 / 25)</button>
+          <button class="gold" id="recruitBtn">تجنيد (+7/25)</button>
           <button id="fortBtn">تحصين (35)</button>
-          <button class="danger full" id="attackBtn">اشتباك 3D على إقليم مجاور</button>
-          <button class="ok full" id="moveBtn">نقل جنود (اختيار الوجهة)</button>
+          <button class="danger full" id="attackBtn">اشتباك مجاور</button>
+          <button class="ok full" id="moveBtn">نقل جنود</button>
         </div>
       </div>
       <div class="card">
-        <h3>سجل الحملة والتحالفات</h3>
-        <div id="feed" style="font-size:11px;color:var(--muted);max-height:175px;overflow-y:auto;"></div>
+        <h3>السجل</h3>
+        <div id="feed" style="font-size:11px;color:var(--muted);max-height:140px;overflow-y:auto;"></div>
       </div>
     </aside>
 
@@ -101,56 +108,90 @@
         <button id="zoomOut">-</button>
         <button id="zoomReset">توسيط</button>
       </div>
-      <div class="hint">خريطة 4x منظور 3D • ذكاء اصطناعي يهاجم ويدعم • اسحب للتنقل</div>
+      <div class="hint">اسحب للتنقل • اضغط إقليم</div>
     </div>
   </div>
 </div>
 
-<!-- نافذة نقل الجنود -->
 <div class="backdrop" id="moveModal">
   <div class="modal" style="max-width:460px;">
     <h3 style="margin:0;color:var(--gold)">نقل جنود من <span id="moveFrom"></span></h3>
-    <div style="font-size:12px;color:var(--muted)">اختر الدولة/الإقليم التابع لك الذي تريد إرسال الجنود إليه:</div>
     <div class="targets" id="moveTargets"></div>
-    <div class="row"><span>العدد للنقل (يبقى 1 على الأقل):</span><strong id="moveNum">1</strong></div>
+    <div class="row"><span>العدد (يبقى 1):</span><strong id="moveNum">1</strong></div>
     <input type="range" id="moveSlider" min="1" max="1" value="1" />
     <div style="display:flex;gap:8px;justify-content:flex-end;">
       <button id="cancelMove">إلغاء</button>
-      <button class="gold" id="confirmMove">تأكيد النقل</button>
+      <button class="gold" id="confirmMove">تأكيد</button>
     </div>
   </div>
 </div>
 
-<!-- نافذة اختيار هدف الهجوم -->
 <div class="backdrop" id="attackTargetModal">
   <div class="modal" style="max-width:440px;">
-    <h3 style="margin:0;color:var(--gold)">اختر الإقليم المراد مهاجمته من <span id="atkFrom"></span></h3>
+    <h3 style="margin:0;color:var(--gold)">اختر هدف الهجوم من <span id="atkFrom"></span></h3>
     <div class="targets" id="atkTargets"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
       <button id="cancelAtk">إلغاء</button>
-      <button class="danger" id="confirmAtk">بدء الالتحام 3D</button>
+      <button class="danger" id="confirmAtk">بدء الالتحام</button>
     </div>
   </div>
 </div>
 
-<!-- نافذة المعركة التكتيكية المرئية 3D -->
 <div class="backdrop" id="battleModal">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <h3 style="margin:0;color:var(--gold)" id="battleTitle">معركة</h3>
       <button id="retreatBtn">انسحاب</button>
     </div>
-    <canvas id="battleCanvas" width="680" height="250"></canvas>
+    <canvas id="battleCanvas" width="800" height="320"></canvas>
     <div class="tactics">
-      <button class="danger" id="btnStrike">ضرب (هجوم كاسح)</button>
-      <button class="ok" id="btnParry">صد (تشكيل دفاعي)</button>
-      <button class="gold" id="btnFlank">هجوم من الخلف</button>
+      <button class="danger" id="btnStrike">⚔️ ضرب كاسح</button>
+      <button class="ok" id="btnParry">🛡️ صد وCounter</button>
+      <button class="gold" id="btnFlank">⚡ التفاف خلفي</button>
     </div>
-    <div class="log" id="battleLog">اختر تكتيكك للاشتباك المباشر.</div>
+    <div class="log" id="battleLog">اختر تكتيكك لبدء الالتحام.</div>
   </div>
 </div>
 
 <script>
+// محرك صوتي بدون ملفات خارجية (تلويح سيف + شرار معدني + ضربة ثقيلة)
+const SFX = (() => {
+  let ctx = null, enabled = true;
+  function ensure() {
+    if (!enabled) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function swing() {
+    const c = ensure(); if (!c) return;
+    const len = Math.floor(c.sampleRate * 0.14);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+    const src = c.createBufferSource(); src.buffer = buf;
+    const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(900, c.currentTime); flt.frequency.exponentialRampToValueAtTime(240, c.currentTime + 0.14);
+    const g = c.createGain(); g.gain.setValueAtTime(0.28, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.14);
+    src.connect(flt).connect(g).connect(c.destination); src.start();
+  }
+  function clash(isParry = false) {
+    const c = ensure(); if (!c) return;
+    const t = c.currentTime;
+    [isParry ? 1980 : 1240, isParry ? 2860 : 620].forEach((freq, i) => {
+      const osc = c.createOscillator();
+      osc.type = i === 0 ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.18);
+      const g = c.createGain(); g.gain.setValueAtTime(isParry ? 0.22 : 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+      osc.connect(g).connect(c.destination); osc.start(t); osc.stop(t + 0.2);
+    });
+  }
+  function toggle() { enabled = !enabled; return enabled; }
+  return { swing, clash, toggle };
+})();
+
 const LEADERS = {
   tariq: { name:'طارق بن زياد', color:'#2f9e62', strike:0, parry:0, flank:3, bloc:'south' },
   napoleon: { name:'نابليون', color:'#3b82f6', strike:3, parry:0, flank:1, bloc:'west' },
@@ -158,21 +199,20 @@ const LEADERS = {
   caesar: { name:'يوليوس قيصر', color:'#a855f7', strike:1, parry:3, flank:0, bloc:'west' },
   ayyubid: { name:'الأيوبيون', color:'#14b8a6', strike:2, parry:2, flank:2, bloc:'south' }
 };
-
 const WORLD = { w: 3000, h: 1800 };
 const CITIES_INIT = [
-  { id:'tangier', name:'طنجة', x:650, y:1480, owner:'player', leader:'tariq', troops:22, income:25, fort:2, style:'port' },
-  { id:'ceuta', name:'سبتة', x:960, y:1360, owner:'player', leader:'tariq', troops:15, income:20, fort:2, style:'citadel' },
-  { id:'algeciras', name:'الجزيرة الخضراء', x:1120, y:1080, owner:'enemy', leader:'caesar', troops:14, income:22, fort:2, style:'port' },
-  { id:'seville', name:'إشبيلية', x:980, y:760, owner:'enemy', leader:'napoleon', troops:16, income:26, fort:2, style:'walled' },
-  { id:'cordoba', name:'قرطبة', x:1450, y:740, owner:'enemy', leader:'ayyubid', troops:20, income:32, fort:3, style:'grand' },
-  { id:'granada', name:'غرناطة', x:1540, y:1060, owner:'enemy', leader:'genghis', troops:15, income:25, fort:2, style:'citadel' },
-  { id:'toledo', name:'طليطلة', x:1680, y:430, owner:'enemy', leader:'caesar', troops:22, income:30, fort:3, style:'walled' },
-  { id:'valencia', name:'بلنسية', x:2240, y:700, owner:'enemy', leader:'napoleon', troops:16, income:26, fort:2, style:'port' },
-  { id:'zaragoza', name:'سرقسطة', x:2360, y:1160, owner:'enemy', leader:'genghis', troops:18, income:28, fort:2, style:'walled' },
-  { id:'fes', name:'فاس', x:560, y:1660, owner:'ally', leader:'ayyubid', troops:17, income:24, fort:2, style:'walled' },
-  { id:'rome_outpost', name:'مرفأ روما', x:2640, y:420, owner:'enemy', leader:'caesar', troops:20, income:34, fort:3, style:'grand' },
-  { id:'steppe_camp', name:'مضارب السهوب', x:2660, y:1520, owner:'enemy', leader:'genghis', troops:21, income:32, fort:2, style:'citadel' }
+  { id:'tangier', name:'طنجة', x:650, y:1480, owner:'player', leader:'tariq', troops:22, income:25, fort:2 },
+  { id:'ceuta', name:'سبتة', x:960, y:1360, owner:'player', leader:'tariq', troops:15, income:20, fort:2 },
+  { id:'algeciras', name:'الجزيرة الخضراء', x:1120, y:1080, owner:'enemy', leader:'caesar', troops:14, income:22, fort:2 },
+  { id:'seville', name:'إشبيلية', x:980, y:760, owner:'enemy', leader:'napoleon', troops:16, income:26, fort:2 },
+  { id:'cordoba', name:'قرطبة', x:1450, y:740, owner:'enemy', leader:'ayyubid', troops:20, income:32, fort:3 },
+  { id:'granada', name:'غرناطة', x:1540, y:1060, owner:'enemy', leader:'genghis', troops:15, income:25, fort:2 },
+  { id:'toledo', name:'طليطلة', x:1680, y:430, owner:'enemy', leader:'caesar', troops:22, income:30, fort:3 },
+  { id:'valencia', name:'بلنسية', x:2240, y:700, owner:'enemy', leader:'napoleon', troops:16, income:26, fort:2 },
+  { id:'zaragoza', name:'سرقسطة', x:2360, y:1160, owner:'enemy', leader:'genghis', troops:18, income:28, fort:2 },
+  { id:'fes', name:'فاس', x:560, y:1660, owner:'ally', leader:'ayyubid', troops:17, income:24, fort:2 },
+  { id:'rome_outpost', name:'مرفأ روما', x:2640, y:420, owner:'enemy', leader:'caesar', troops:20, income:34, fort:3 },
+  { id:'steppe_camp', name:'مضارب السهوب', x:2660, y:1520, owner:'enemy', leader:'genghis', troops:21, income:32, fort:2 }
 ];
 const LINKS = [
   ['tangier','ceuta'],['tangier','fes'],['ceuta','algeciras'],['tangier','algeciras'],
@@ -184,8 +224,7 @@ const LINKS = [
 let state, selectedId = 'tangier';
 let cam = { x:0, y:0, scale:0.36 };
 let drag = { active:false, sx:0, sy:0, cx:0, cy:0, moved:false };
-let moveCtx = { from:null, to:null };
-let atkCtx = { from:null, to:null };
+let moveCtx = { from:null, to:null }, atkCtx = { from:null, to:null };
 let battle = null, animId = null;
 
 const canvas = document.getElementById('mapCanvas');
@@ -194,26 +233,25 @@ const bCanvas = document.getElementById('battleCanvas');
 const bCtx = bCanvas.getContext('2d');
 
 function iso(x, y) { return { x, y: y * 0.76 + 160 }; }
+function getCity(id) { return state.cities.find(c => c.id === id); }
+function neighbors(id) { return LINKS.flatMap(([a,b]) => a===id?[b]:b===id?[a]:[]); }
+function addLog(m) {
+  state.log.unshift(m);
+  if (state.log.length > 35) state.log.pop();
+  document.getElementById('feed').innerHTML = state.log.map(x => `<div style="margin-bottom:4px">• ${x}</div>`).join('');
+}
 
 function resetGame() {
   const leaderKey = document.getElementById('leaderSelect').value;
-  state = {
-    leader: leaderKey,
-    gold: 180,
-    turn: 1,
-    cities: JSON.parse(JSON.stringify(CITIES_INIT)),
-    log: [`بدأت الحملة تحت قيادة ${LEADERS[leaderKey].name} مع دعم حلفاء الذكاء الاصطناعي.`]
-  };
+  state = { leader: leaderKey, gold: 180, turn: 1, cities: JSON.parse(JSON.stringify(CITIES_INIT)), log: [`بدأت الحملة بقيادة ${LEADERS[leaderKey].name}.`] };
   state.cities.filter(c => c.owner === 'player').forEach(c => c.leader = leaderKey);
   selectedId = 'tangier';
-  centerCam();
-  renderAll();
+  centerCam(); renderAll();
 }
 
 function centerCam() {
   const r = canvas.getBoundingClientRect();
-  cam.scale = Math.min(r.width / WORLD.w, r.height / (WORLD.h * 0.85)) * 0.95;
-  cam.scale = Math.max(0.22, Math.min(0.9, cam.scale));
+  cam.scale = Math.max(0.22, Math.min(0.9, Math.min(r.width / WORLD.w, r.height / (WORLD.h * 0.85)) * 0.96));
   cam.x = (r.width - WORLD.w * cam.scale) / 2;
   cam.y = (r.height - WORLD.h * 0.76 * cam.scale) / 2;
   clampCam();
@@ -227,58 +265,33 @@ function clampCam() {
 function resize() {
   const r = canvas.getBoundingClientRect();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  canvas.width = Math.max(1, r.width * dpr); canvas.height = Math.max(1, r.height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   clampCam();
-}
-function getCity(id) { return state.cities.find(c => c.id === id); }
-function neighbors(id) { return LINKS.flatMap(([a,b]) => a===id?[b]:b===id?[a]:[]); }
-function addLog(m) {
-  state.log.unshift(m);
-  if (state.log.length > 35) state.log.pop();
-  document.getElementById('feed').innerHTML = state.log.map(x => `<div style="margin-bottom:4px">• ${x}</div>`).join('');
-}
-
-function areAllied(cityA, cityB) {
-  if (cityA.owner === cityB.owner) return true;
-  if ((cityA.owner === 'player' || cityA.owner === 'ally') && (cityB.owner === 'player' || cityB.owner === 'ally')) return true;
-  return LEADERS[cityA.leader].bloc === LEADERS[cityB.leader].bloc && cityA.owner !== 'player' && cityB.owner !== 'player';
 }
 
 function dispatchReinforcements(targetCity, side) {
   const donors = state.cities.filter(c =>
-    c.id !== targetCity.id &&
-    c.troops >= 7 &&
+    c.id !== targetCity.id && c.troops >= 7 &&
     (side === 'friendly' ? (c.owner === 'ally' || c.owner === 'player') : (c.owner === 'enemy' && LEADERS[c.leader].bloc === LEADERS[targetCity.leader].bloc))
   );
-  if (!donors.length) return 0;
-  donors.sort((a, b) => Math.hypot(a.x - targetCity.x, a.y - targetCity.y) - Math.hypot(b.x - targetCity.x, b.y - targetCity.y));
-  const donor = donors[0];
-  const sent = Math.min(6, Math.floor(donor.troops * 0.35));
-  donor.troops -= sent;
-  targetCity.troops += sent;
-  addLog(`دعم AI: أرسل حليفك من ${donor.name} ${sent} جنود إلى ${targetCity.name}.`);
-  return sent;
+  if (!donors.length) return;
+  donors.sort((a,b) => Math.hypot(a.x-targetCity.x, a.y-targetCity.y) - Math.hypot(b.x-targetCity.x, b.y-targetCity.y));
+  const donor = donors[0], sent = Math.min(6, Math.floor(donor.troops * 0.35));
+  donor.troops -= sent; targetCity.troops += sent;
+  addLog(`دعم AI: ${sent} جنود من ${donor.name} إلى ${targetCity.name}.`);
 }
 
 function drawMap() {
   const r = canvas.getBoundingClientRect();
   ctx.clearRect(0, 0, r.width, r.height);
-  ctx.save();
-  ctx.translate(cam.x, cam.y);
-  ctx.scale(cam.scale, cam.scale);
-
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.scale, cam.scale);
   const grad = ctx.createLinearGradient(0, 0, 0, WORLD.h);
   grad.addColorStop(0, '#0b2234'); grad.addColorStop(1, '#12364d');
-  ctx.fillStyle = grad;
-  ctx.fillRect(-200, -200, WORLD.w + 400, WORLD.h + 400);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 2;
-  for (let x = 0; x <= WORLD.w; x += 200) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD.h); ctx.stroke(); }
+  ctx.fillStyle = grad; ctx.fillRect(-200, -200, WORLD.w + 400, WORLD.h + 400);
 
   const drawLand = (pts) => {
-    ctx.save(); ctx.translate(0, 26); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath();
+    ctx.save(); ctx.translate(0, 26); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath();
     pts.forEach(([x,y],i)=>{ const p=iso(x,y); i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); });
     ctx.closePath(); ctx.fill(); ctx.restore();
     ctx.fillStyle = '#283d2b'; ctx.strokeStyle = '#7e9977'; ctx.lineWidth = 6; ctx.beginPath();
@@ -298,20 +311,14 @@ function drawMap() {
   for (const c of state.cities) {
     const p = iso(c.x, c.y);
     const col = c.owner === 'player' ? LEADERS[state.leader].color : c.owner === 'ally' ? '#14b8a6' : '#b93838';
-    const isSel = c.id === selectedId;
-
-    if (isSel) {
-      ctx.beginPath(); ctx.ellipse(p.x, p.y+12, 110, 56, 0, 0, Math.PI*2);
+    if (c.id === selectedId) {
+      ctx.beginPath(); ctx.ellipse(p.x, p.y+12, 112, 56, 0, 0, Math.PI*2);
       ctx.strokeStyle = '#f8dc75'; ctx.lineWidth = 8; ctx.stroke();
     }
-
     ctx.fillStyle = '#151f26'; ctx.strokeStyle = col; ctx.lineWidth = 7;
     ctx.fillRect(p.x-72, p.y-38, 144, 62); ctx.strokeRect(p.x-72, p.y-38, 144, 62);
-    ctx.fillStyle = col;
-    ctx.fillRect(p.x-84, p.y-76, 26, 76); ctx.fillRect(p.x+58, p.y-76, 26, 76);
-    ctx.fillStyle = '#d4af37';
-    ctx.beginPath(); ctx.arc(p.x, p.y-46, 28, Math.PI, 0); ctx.fill();
-
+    ctx.fillStyle = col; ctx.fillRect(p.x-84, p.y-76, 26, 76); ctx.fillRect(p.x+58, p.y-76, 26, 76);
+    ctx.fillStyle = '#d4af37'; ctx.beginPath(); ctx.arc(p.x, p.y-46, 28, Math.PI, 0); ctx.fill();
     const tag = c.owner === 'ally' ? 'حليف' : LEADERS[c.leader].name;
     ctx.fillStyle = '#fff'; ctx.font = 'bold 26px Tahoma'; ctx.textAlign = 'center';
     ctx.fillText(c.name, p.x, p.y + 4);
@@ -324,18 +331,15 @@ function drawMap() {
 function renderAll() {
   drawMap();
   const c = getCity(selectedId);
-  const owned = state.cities.filter(x => x.owner === 'player').length;
-  const allies = state.cities.filter(x => x.owner === 'ally').length;
   document.getElementById('goldEl').textContent = state.gold;
-  document.getElementById('ownedEl').textContent = `${owned}/${state.cities.length}`;
-  document.getElementById('allyEl').textContent = allies > 0 ? `الأيوبيون (${allies})` : 'لا يوجد';
+  document.getElementById('ownedEl').textContent = `${state.cities.filter(x=>x.owner==='player').length}/${state.cities.length}`;
+  document.getElementById('allyEl').textContent = state.cities.filter(x=>x.owner==='ally').length;
   document.getElementById('turnEl').textContent = state.turn;
   document.getElementById('cName').textContent = c.name;
-  document.getElementById('cOwner').textContent = c.owner === 'player' ? `لك (${LEADERS[state.leader].name})` : c.owner === 'ally' ? 'حليفك (الأيوبيون)' : LEADERS[c.leader].name;
+  document.getElementById('cOwner').textContent = c.owner==='player'?`لك (${LEADERS[state.leader].name})`:c.owner==='ally'?'حليف':LEADERS[c.leader].name;
   document.getElementById('cTroops').textContent = c.troops;
   document.getElementById('cIncome').textContent = `+${c.income}`;
   document.getElementById('cFort').textContent = c.fort >= 3 ? 'مرتفع' : 'متوسط';
-
   const mine = c.owner === 'player';
   document.getElementById('recruitBtn').disabled = !mine || state.gold < 25;
   document.getElementById('fortBtn').disabled = !mine || state.gold < 35;
@@ -348,86 +352,119 @@ window.addEventListener('pointermove', e => {
   if (!drag.active) return;
   const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
   if (Math.hypot(dx, dy) > 6) drag.moved = true;
-  cam.x = drag.cx + dx; cam.y = drag.cy + dy;
-  clampCam(); drawMap();
+  cam.x = drag.cx + dx; cam.y = drag.cy + dy; clampCam(); drawMap();
 });
 window.addEventListener('pointerup', e => {
   if (!drag.active) return;
   const moved = drag.moved; drag.active = false;
   if (moved) return;
   const r = canvas.getBoundingClientRect();
-  const wx = (e.clientX - r.left - cam.x) / cam.scale;
-  const wy = (e.clientY - r.top - cam.y) / cam.scale;
+  const wx = (e.clientX - r.left - cam.x) / cam.scale, wy = (e.clientY - r.top - cam.y) / cam.scale;
   const hit = state.cities.find(c => { const p = iso(c.x, c.y); return Math.hypot(p.x - wx, p.y - wy) < 110; });
   if (hit) { selectedId = hit.id; renderAll(); }
 });
 
+document.getElementById('soundBtn').onclick = (e) => { e.target.textContent = SFX.toggle() ? '🔊 صوت' : '🔇 صامت'; };
 document.getElementById('zoomIn').onclick = () => { cam.scale = Math.min(1.0, cam.scale * 1.2); clampCam(); drawMap(); };
 document.getElementById('zoomOut').onclick = () => { cam.scale = Math.max(0.2, cam.scale / 1.2); clampCam(); drawMap(); };
 document.getElementById('zoomReset').onclick = () => { centerCam(); drawMap(); };
 document.getElementById('leaderSelect').onchange = resetGame;
-
-document.getElementById('recruitBtn').onclick = () => { const c = getCity(selectedId); state.gold -= 25; c.troops += 7; addLog(`جنّدت 7 مقاتلين في ${c.name}.`); renderAll(); };
-document.getElementById('fortBtn').onclick = () => { const c = getCity(selectedId); state.gold -= 35; c.fort += 1; addLog(`رفعت تحصين ${c.name}.`); renderAll(); };
+document.getElementById('recruitBtn').onclick = () => { const c = getCity(selectedId); state.gold -= 25; c.troops += 7; addLog(`تجنيد 7 في ${c.name}.`); renderAll(); };
+document.getElementById('fortBtn').onclick = () => { const c = getCity(selectedId); state.gold -= 35; c.fort += 1; addLog(`تحصين ${c.name}.`); renderAll(); };
 
 document.getElementById('moveBtn').onclick = () => {
-  const from = getCity(selectedId);
-  const targets = state.cities.filter(c => c.owner === 'player' && c.id !== from.id);
+  const from = getCity(selectedId), targets = state.cities.filter(c => c.owner === 'player' && c.id !== from.id);
   moveCtx = { from: from.id, to: targets[0].id };
   document.getElementById('moveFrom').textContent = from.name;
   const box = document.getElementById('moveTargets'); box.innerHTML = '';
   targets.forEach(t => {
-    const b = document.createElement('button');
-    b.className = t.id === moveCtx.to ? 'active' : '';
+    const b = document.createElement('button'); b.className = t.id === moveCtx.to ? 'active' : '';
     b.textContent = `${t.name} (${t.troops})`;
     b.onclick = () => { moveCtx.to = t.id; box.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
     box.appendChild(b);
   });
-  const s = document.getElementById('moveSlider');
-  s.max = Math.max(1, from.troops - 1); s.value = 1;
-  document.getElementById('moveNum').textContent = 1;
-  s.oninput = () => document.getElementById('moveNum').textContent = s.value;
+  const s = document.getElementById('moveSlider'); s.max = Math.max(1, from.troops - 1); s.value = 1;
+  document.getElementById('moveNum').textContent = 1; s.oninput = () => document.getElementById('moveNum').textContent = s.value;
   document.getElementById('moveModal').classList.add('show');
 };
 document.getElementById('cancelMove').onclick = () => document.getElementById('moveModal').classList.remove('show');
 document.getElementById('confirmMove').onclick = () => {
   const from = getCity(moveCtx.from), to = getCity(moveCtx.to), n = Number(document.getElementById('moveSlider').value);
-  from.troops -= n; to.troops += n;
-  addLog(`نقلت ${n} جنود من ${from.name} إلى ${to.name}.`);
+  from.troops -= n; to.troops += n; addLog(`نقل ${n} من ${from.name} إلى ${to.name}.`);
   document.getElementById('moveModal').classList.remove('show'); renderAll();
 };
 
-function drawFighter(x, y, dir, color, isLeader, slash) {
+function spawnSparks(x, y, color, count = 22) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 7;
+    battle.sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2, life: 1, color });
+  }
+}
+
+function drawKnight(x, y, dir, color, isLeader, slash, parryFlash) {
   bCtx.save(); bCtx.translate(x, y);
-  bCtx.fillStyle = 'rgba(0,0,0,.45)'; bCtx.beginPath(); bCtx.ellipse(0, 22, isLeader?22:13, 7, 0, 0, Math.PI*2); bCtx.fill();
-  bCtx.fillStyle = color; bCtx.fillRect(isLeader?-12:-8, isLeader?-24:-14, isLeader?24:16, isLeader?44:30);
-  bCtx.fillStyle = '#f2d2b6'; bCtx.beginPath(); bCtx.arc(0, isLeader?-32:-20, isLeader?10:7, 0, Math.PI*2); bCtx.fill();
-  bCtx.fillStyle = '#d4af37'; bCtx.fillRect(-9, isLeader?-42:-28, 18, 5);
-  if (slash > 0) { bCtx.strokeStyle = '#fff59d'; bCtx.lineWidth = 4; bCtx.beginPath(); bCtx.arc(dir*24, -10, 24, -0.8, 0.8); bCtx.stroke(); }
+  // ظل أرضي
+  bCtx.fillStyle = 'rgba(0,0,0,.55)'; bCtx.beginPath(); bCtx.ellipse(0, 26, isLeader?28:17, 8, 0, 0, Math.PI*2); bCtx.fill();
+  // عباءة
+  bCtx.fillStyle = color; bCtx.beginPath(); bCtx.moveTo(-dir*10, -24); bCtx.lineTo(-dir*26, 20); bCtx.lineTo(dir*8, 20); bCtx.closePath(); bCtx.fill();
+  // درع معدني
+  bCtx.fillStyle = '#364654'; bCtx.fillRect(isLeader?-14:-10, isLeader?-28:-18, isLeader?28:20, isLeader?48:34);
+  // ترس
+  bCtx.fillStyle = '#b6c2cc'; bCtx.beginPath(); bCtx.arc(dir*12, -2, isLeader?12:8, 0, Math.PI*2); bCtx.fill();
+  if (parryFlash > 0) { bCtx.strokeStyle = '#7dd3fc'; bCtx.lineWidth = 4; bCtx.stroke(); }
+  // خوذة
+  bCtx.fillStyle = '#d4af37'; bCtx.beginPath(); bCtx.arc(0, isLeader?-38:-26, isLeader?12:8, 0, Math.PI*2); bCtx.fill();
+  // سيف
+  const ang = slash > 0 ? dir * (-0.9 + slash * 1.9) : dir * -0.45;
+  bCtx.save(); bCtx.translate(dir*14, -10); bCtx.rotate(ang);
+  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -3, isLeader?54:38, 6);
+  bCtx.fillStyle = '#d4af37'; bCtx.fillRect(-4, -9, 7, 18);
+  bCtx.restore();
+  // قوس الضربة
+  if (slash > 0) {
+    bCtx.strokeStyle = `rgba(255,228,120,${slash})`; bCtx.lineWidth = 5;
+    bCtx.beginPath(); bCtx.arc(dir*36, -12, 34, -0.95, 0.95); bCtx.stroke();
+  }
   bCtx.restore();
 }
 
 function renderBattleLoop() {
   if (!battle) return;
-  bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
-  bCtx.fillStyle = '#1f3324'; bCtx.fillRect(0, 120, bCanvas.width, 130);
-  bCtx.strokeStyle = 'rgba(212,175,55,.35)'; bCtx.beginPath(); bCtx.moveTo(0,120); bCtx.lineTo(bCanvas.width,120); bCtx.stroke();
+  const shakeX = battle.shake > 0 ? (Math.random()-0.5)*battle.shake*14 : 0;
+  const shakeY = battle.shake > 0 ? (Math.random()-0.5)*battle.shake*10 : 0;
+  bCtx.save(); bCtx.translate(shakeX, shakeY);
+  const sky = bCtx.createLinearGradient(0, 0, 0, 175);
+  sky.addColorStop(0, '#0f1c28'); sky.addColorStop(1, '#2d241e');
+  bCtx.fillStyle = sky; bCtx.fillRect(-20, -20, bCanvas.width+40, 195);
+  bCtx.fillStyle = '#1b2c20'; bCtx.fillRect(-20, 175, bCanvas.width+40, 170);
 
   const pL = LEADERS[state.leader], eL = LEADERS[battle.enemyLeader];
-  const pCount = Math.min(5, Math.max(1, Math.ceil(battle.pTroops / 5)));
-  const eCount = Math.min(5, Math.max(1, Math.ceil(battle.eTroops / 5)));
+  const pCount = Math.min(4, Math.max(1, Math.ceil(battle.pTroops / 6)));
+  const eCount = Math.min(4, Math.max(1, Math.ceil(battle.eTroops / 6)));
 
-  for (let i=0;i<eCount;i++) drawFighter(140 + battle.eShift + (i%2)*28, 145 + i*18, 1, '#c53939', false, battle.eSlash);
-  drawFighter(210 + battle.eShift, 178, 1, '#991b1b', true, battle.eSlash);
-  for (let i=0;i<pCount;i++) drawFighter(540 - battle.pShift - (i%2)*28, 145 + i*18, -1, pL.color, false, battle.pSlash);
-  drawFighter(470 - battle.pShift, 178, -1, pL.color, true, battle.pSlash);
+  for (let i=0;i<eCount;i++) drawKnight(150 + battle.eShift + (i%2)*32, 198 + i*26, 1, '#b93838', false, battle.eSlash, battle.eParry);
+  drawKnight(245 + battle.eShift, 240, 1, '#7f1d1d', true, battle.eSlash, battle.eParry);
+  for (let i=0;i<pCount;i++) drawKnight(650 - battle.pShift - (i%2)*32, 198 + i*26, -1, pL.color, false, battle.pSlash, battle.pParry);
+  drawKnight(555 - battle.pShift, 240, -1, pL.color, true, battle.pSlash, battle.pParry);
 
-  bCtx.fillStyle = '#fff'; bCtx.font = 'bold 16px Tahoma';
-  bCtx.fillText(`${battle.defending ? 'دفاعك' : pL.name}: ${battle.pTroops}`, 435, 34);
-  bCtx.fillText(`${eL.name}: ${battle.eTroops}`, 36, 34);
+  // شرار التصادم
+  battle.sparks.forEach(sp => {
+    sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.25; sp.life -= 0.045;
+    bCtx.fillStyle = sp.color; bCtx.globalAlpha = Math.max(0, sp.life);
+    bCtx.fillRect(sp.x, sp.y, 5, 5);
+  });
+  bCtx.globalAlpha = 1;
+  battle.sparks = battle.sparks.filter(sp => sp.life > 0);
 
-  battle.pShift *= 0.88; battle.eShift *= 0.88;
-  battle.pSlash = Math.max(0, battle.pSlash - 0.12); battle.eSlash = Math.max(0, battle.eSlash - 0.12);
+  bCtx.fillStyle = '#fff'; bCtx.font = 'bold 20px Tahoma';
+  bCtx.fillText(`${battle.defending ? 'دفاعك' : pL.name}: ${battle.pTroops}`, 540, 42);
+  bCtx.fillText(`${eL.name}: ${battle.eTroops}`, 36, 42);
+
+  battle.pShift *= 0.86; battle.eShift *= 0.86;
+  battle.pSlash = Math.max(0, battle.pSlash - 0.09); battle.eSlash = Math.max(0, battle.eSlash - 0.09);
+  battle.pParry = Math.max(0, battle.pParry - 0.08); battle.eParry = Math.max(0, battle.eParry - 0.08);
+  battle.shake = Math.max(0, battle.shake - 0.09);
+  bCtx.restore();
   animId = requestAnimationFrame(renderBattleLoop);
 }
 
@@ -436,32 +473,28 @@ function startBattle(fromId, enemyId, defending = false) {
   if (!defending) {
     dispatchReinforcements(enemy, 'enemy');
     if (neighbors(enemy.id).some(id => getCity(id).owner === 'ally')) dispatchReinforcements(from, 'friendly');
-  } else {
-    dispatchReinforcements(from, 'friendly');
-  }
+  } else dispatchReinforcements(from, 'friendly');
   battle = {
     fromId: from.id, enemyId: enemy.id, enemyLeader: enemy.leader, defending,
     pTroops: defending ? from.troops : Math.max(1, from.troops - 1),
     eTroops: defending ? Math.max(1, enemy.troops - 1) : enemy.troops,
-    pShift: 0, eShift: 0, pSlash: 0, eSlash: 0
+    pShift: 0, eShift: 0, pSlash: 0, eSlash: 0, pParry: 0, eParry: 0, shake: 0, sparks: []
   };
-  document.getElementById('battleTitle').textContent = defending ? `دفاع عن ${from.name} ضد ${enemy.name}` : `اشتباك: ${from.name} ← ${enemy.name}`;
-  document.getElementById('battleLog').textContent = defending ? `العدو يهاجم ${from.name}! اختر الصد أو الضرب.` : `قائدك ${LEADERS[state.leader].name} يواجه ${LEADERS[enemy.leader].name}!`;
+  document.getElementById('battleTitle').textContent = defending ? `دفاع عن ${from.name}` : `اشتباك: ${from.name} ← ${enemy.name}`;
+  document.getElementById('battleLog').textContent = `التحام بين ${LEADERS[state.leader].name} و${LEADERS[enemy.leader].name}!`;
   document.getElementById('battleModal').classList.add('show');
   cancelAnimationFrame(animId); renderBattleLoop();
 }
 
 document.getElementById('attackBtn').onclick = () => {
-  const from = getCity(selectedId);
-  const enemies = neighbors(from.id).map(getCity).filter(c => c.owner === 'enemy');
+  const from = getCity(selectedId), enemies = neighbors(from.id).map(getCity).filter(c => c.owner === 'enemy');
   if (!enemies.length) return;
   if (enemies.length === 1) { startBattle(from.id, enemies[0].id, false); return; }
   atkCtx = { from: from.id, to: enemies[0].id };
   document.getElementById('atkFrom').textContent = from.name;
   const box = document.getElementById('atkTargets'); box.innerHTML = '';
   enemies.forEach(e => {
-    const b = document.createElement('button');
-    b.className = e.id === atkCtx.to ? 'active' : '';
+    const b = document.createElement('button'); b.className = e.id === atkCtx.to ? 'active' : '';
     b.textContent = `${e.name} (${e.troops})`;
     b.onclick = () => { atkCtx.to = e.id; box.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
     box.appendChild(b);
@@ -469,15 +502,10 @@ document.getElementById('attackBtn').onclick = () => {
   document.getElementById('attackTargetModal').classList.add('show');
 };
 document.getElementById('cancelAtk').onclick = () => document.getElementById('attackTargetModal').classList.remove('show');
-document.getElementById('confirmAtk').onclick = () => {
-  document.getElementById('attackTargetModal').classList.remove('show');
-  startBattle(atkCtx.from, atkCtx.to, false);
-};
+document.getElementById('confirmAtk').onclick = () => { document.getElementById('attackTargetModal').classList.remove('show'); startBattle(atkCtx.from, atkCtx.to, false); };
 
 function round(tactic) {
-  const pL = LEADERS[state.leader];
-  const eL = LEADERS[battle.enemyLeader];
-  // ذكاء العدو يختار التكتيك حسب الموقف
+  const pL = LEADERS[state.leader], eL = LEADERS[battle.enemyLeader];
   const eTac = battle.eTroops > battle.pTroops + 4 ? 'strike' : tactic === 'strike' ? 'parry' : 'flank';
   let pDmg = tactic==='strike'?10+pL.strike : tactic==='flank'?12+pL.flank : 6+pL.parry;
   let eDmg = eTac==='strike'?9+eL.strike : eTac==='flank'?10+eL.flank : 4+eL.parry;
@@ -486,10 +514,15 @@ function round(tactic) {
 
   battle.eTroops = Math.max(0, battle.eTroops - pDmg);
   battle.pTroops = Math.max(0, battle.pTroops - eDmg);
-  battle.pShift = tactic==='flank'?140:95; battle.eShift = eTac==='flank'?140:80;
+  battle.pShift = tactic==='flank'?190:130; battle.eShift = eTac==='flank'?190:115;
   battle.pSlash = 1; battle.eSlash = 1;
-  const label = tactic==='strike'?'هجوم كاسح':tactic==='parry'?'صد دفاعي':'هجوم من الخلف';
-  document.getElementById('battleLog').textContent = `${label} (العدو: ${eTac}): أوقعت ${pDmg} وتلقيت ${eDmg}.`;
+  battle.pParry = tactic==='parry'?1:0; battle.eParry = eTac==='parry'?1:0;
+  battle.shake = 1;
+  spawnSparks(400, 210, tactic==='parry' ? '#7dd3fc' : '#ffd166', tactic==='parry' ? 34 : 24);
+  SFX.swing(); setTimeout(() => SFX.clash(tactic==='parry' || eTac==='parry'), 90);
+
+  const label = tactic==='strike'?'ضرب كاسح':tactic==='parry'?'صد وCounter':'التفاف خلفي';
+  document.getElementById('battleLog').textContent = `${label} (العدو: ${eTac}) — أوقعت ${pDmg} وتلقيت ${eDmg}.`;
 
   if (battle.eTroops <= 0 || battle.pTroops <= 0) {
     const cityA = getCity(battle.fromId), cityB = getCity(battle.enemyId);
@@ -497,25 +530,16 @@ function round(tactic) {
       if (battle.eTroops <= 0) {
         cityA.troops = Math.max(1, cityA.troops - battle.pTroops);
         cityB.owner = 'player'; cityB.leader = state.leader; cityB.troops = Math.max(3, battle.pTroops);
-        addLog(`انتصرت في ${cityB.name} بتكتيك (${label})!`);
-        selectedId = cityB.id;
-      } else {
-        cityA.troops = 1; cityB.troops = Math.max(1, battle.eTroops);
-        addLog(`تراجع جيشك في ${cityB.name}.`);
-      }
+        addLog(`فتح ${cityB.name} بـ ${label}!`); selectedId = cityB.id;
+      } else { cityA.troops = 1; cityB.troops = Math.max(1, battle.eTroops); addLog(`تراجع في ${cityB.name}.`); }
     } else {
-      if (battle.eTroops <= 0) {
-        cityA.troops = Math.max(2, battle.pTroops); cityB.troops = 1;
-        addLog(`صددت هجوم العدو بنجاح في ${cityA.name}!`);
-      } else {
-        cityB.troops = Math.max(3, battle.eTroops); cityB.owner = 'enemy';
-        cityA.owner = 'enemy'; cityA.troops = Math.max(2, battle.eTroops);
-        addLog(`سقطت ${cityA.name} بيد ${eL.name}!`);
-      }
+      if (battle.eTroops <= 0) { cityA.troops = Math.max(2, battle.pTroops); cityB.troops = 1; addLog(`صددت الهجوم في ${cityA.name}!`); }
+      else { cityA.owner = 'enemy'; cityA.leader = eL.bloc==='west'?'caesar':'genghis'; cityA.troops = Math.max(3, battle.eTroops); addLog(`سقطت ${cityA.name}!`); }
     }
-    cancelAnimationFrame(animId); battle = null;
-    document.getElementById('battleModal').classList.remove('show');
-    renderAll();
+    setTimeout(() => {
+      cancelAnimationFrame(animId); battle = null;
+      document.getElementById('battleModal').classList.remove('show'); renderAll();
+    }, 320);
   }
 }
 document.getElementById('btnStrike').onclick = () => round('strike');
@@ -524,22 +548,17 @@ document.getElementById('btnFlank').onclick = () => round('flank');
 document.getElementById('retreatBtn').onclick = () => {
   const cityA = getCity(battle.fromId);
   if (!battle.defending) cityA.troops = 1 + battle.pTroops;
-  addLog(`انسحبت تكتيكياً من المعركة.`);
   cancelAnimationFrame(animId); battle = null;
   document.getElementById('battleModal').classList.remove('show'); renderAll();
 };
 
 function runEnemyAI() {
-  // دعم الحلفاء التلقائي للأقاليم القريبة من الخطر
   state.cities.filter(c => c.owner === 'player' && neighbors(c.id).some(id => getCity(id).owner === 'enemy' && getCity(id).troops > c.troops)).forEach(c => dispatchReinforcements(c, 'friendly'));
-
-  // هجوم ذكاء اصطناعي من العدو على دولك
   const attackers = state.cities.filter(c => c.owner === 'enemy' && c.troops >= 14);
   for (const atk of attackers) {
     const targetId = neighbors(atk.id).find(id => getCity(id).owner === 'player');
     if (targetId) {
-      const def = getCity(targetId);
-      addLog(`هجوم AI: ${LEADERS[atk.leader].name} يهاجم ${def.name} من ${atk.name}!`);
+      addLog(`هجوم AI على ${getCity(targetId).name} من ${atk.name}!`);
       startBattle(targetId, atk.id, true);
       return;
     }
@@ -554,9 +573,8 @@ document.getElementById('endTurnBtn').onclick = () => {
   mine.forEach(c=>c.troops+=2);
   state.cities.filter(c=>c.owner==='ally').forEach(c=>c.troops+=3);
   state.cities.filter(c=>c.owner==='enemy').forEach(c=>c.troops+=3);
-  addLog(`نهاية الدور: +${income} ذهب وتعزيزات للحلفاء والعدو.`);
-  renderAll();
-  runEnemyAI();
+  addLog(`الدور ${state.turn}: +${income} ذهب وتعزيزات.`);
+  renderAll(); runEnemyAI();
 };
 document.getElementById('resetBtn').onclick = resetGame;
 window.addEventListener('resize', () => { resize(); drawMap(); });
