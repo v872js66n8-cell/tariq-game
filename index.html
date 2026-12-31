@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -26,33 +26,40 @@
     select { background:var(--panel2); color:var(--text); border:1px solid rgba(212,175,55,.45); border-radius:8px; padding:5px 7px; font-size:12px; max-width:170px; }
 
     #main { display:flex; flex:1; min-height:0; width:100%; }
-    #side { width:252px; flex-shrink:0; background:var(--panel); border-left:1px solid rgba(255,255,255,.1); padding:8px; display:flex; flex-direction:column; gap:7px; overflow-y:auto; }
+    #side { width:262px; flex-shrink:0; background:var(--panel); border-left:1px solid rgba(255,255,255,.1); padding:8px; display:flex; flex-direction:column; gap:7px; overflow-y:auto; }
     .card { background:var(--panel2); border-radius:10px; padding:8px; border:1px solid rgba(255,255,255,.08); }
     .card h3 { margin:0 0 5px; font-size:13px; color:var(--gold); }
     .row { display:flex; justify-content:space-between; font-size:11.5px; margin:2.5px 0; color:var(--muted); }
     .row strong { color:var(--text); }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:6px; }
     .full { grid-column:1 / -1; }
+    .cityQuick { display:flex; gap:4px; flex-wrap:wrap; margin-top:5px; }
+    .cityQuick button { padding:4px 7px; font-size:11px; }
+    .cityQuick button.active { border-color:var(--gold); background:rgba(212,175,55,.25); color:#fff; }
 
     #mapWrap { position:relative; flex:1; min-width:0; height:100%; overflow:hidden; background:#091a26; touch-action:none; }
     canvas { width:100%; height:100%; display:block; }
     .mapHud { position:absolute; bottom:8px; left:8px; display:flex; gap:5px; z-index:4; }
     .hint { position:absolute; bottom:8px; right:8px; background:rgba(16,26,34,.92); padding:5px 9px; border-radius:8px; font-size:10.5px; border:1px solid rgba(255,255,255,.14); }
 
-    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.86); display:none; align-items:center; justify-content:center; z-index:40; padding:8px; }
+    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:40; padding:6px; }
     .backdrop.show { display:flex; }
-    .modal { width:min(920px,100%); max-height:96dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(212,175,55,.5); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .modal { width:min(980px,100%); max-height:97dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(212,175,55,.5); border-radius:14px; padding:9px; display:flex; flex-direction:column; gap:7px; }
 
-    .arenaStage { position:relative; width:100%; height:min(62dvh,430px); border-radius:12px; overflow:hidden; border:1px solid rgba(212,175,55,.25); background:#0d1419; }
+    .arenaStage { position:relative; width:100%; height:min(68dvh,480px); border-radius:12px; overflow:hidden; border:1px solid rgba(212,175,55,.25); background:#0d1419; }
     #battleCanvas { width:100%; height:100%; display:block; touch-action:none; }
+
+    .orderBar { position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:auto; z-index:5; }
+    .orderBtn { background:rgba(13,22,30,.45); backdrop-filter:blur(4px); border:1px solid rgba(248,220,117,.45); color:#f8dc75; padding:5px 10px; font-size:11px; }
+    .orderBtn.active { background:rgba(212,175,55,.35); color:#fff; }
 
     .hudPad {
       position:absolute; inset:0; pointer-events:none;
       display:flex; align-items:flex-end; justify-content:space-between; padding:12px;
     }
-    .moveCluster, .actionCluster { display:flex; gap:8px; pointer-events:auto; align-items:center; }
+    .combatCluster { display:flex; gap:8px; pointer-events:auto; align-items:center; margin:0 auto; }
     .glassBtn {
-      width:58px; height:58px; border-radius:16px; padding:0;
+      width:62px; height:62px; border-radius:18px; padding:0;
       display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
       background:rgba(13, 22, 30, 0.24);
       backdrop-filter:blur(4px);
@@ -61,13 +68,11 @@
       color:#f8dc75; font-size:10px; box-shadow:0 6px 18px rgba(0,0,0,.28);
     }
     .glassBtn svg { width:26px; height:26px; stroke:currentColor; fill:rgba(248,220,117,.14); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-    .glassBtn.sword { border-color:rgba(248,113,113,.65); color:#fecaca; }
+    .glassBtn.sword { border-color:rgba(248,113,113,.7); color:#fecaca; }
     .glassBtn.sword svg { fill:rgba(239,68,68,.2); }
-    .glassBtn.shield { border-color:rgba(125,211,252,.7); color:#bae6fd; }
-    .glassBtn.shield svg { fill:rgba(56,189,248,.2); }
-    .glassBtn.horse { border-color:rgba(250,204,21,.75); color:#fde68a; }
-    .glassBtn.horse svg { fill:rgba(234,179,8,.22); }
-    .glassBtn:active, .glassBtn.active { transform:scale(.94); background:rgba(212,175,55,.32); }
+    .glassBtn.shield { border-color:rgba(125,211,252,.75); color:#bae6fd; }
+    .glassBtn.shield svg { fill:rgba(56,189,248,.22); }
+    .glassBtn:active, .glassBtn.active { transform:scale(.94); background:rgba(212,175,55,.35); }
 
     .log { background:var(--panel2); border-radius:8px; padding:7px 9px; font-size:12px; color:var(--text); min-height:36px; border-right:3px solid var(--gold); }
     .targets { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; max-height:170px; overflow-y:auto; }
@@ -75,11 +80,10 @@
 
     @media (max-width: 700px) and (orientation: portrait) {
       #main { flex-direction:column; }
-      #side { width:100%; max-height:32dvh; border-left:none; border-top:1px solid rgba(255,255,255,.12); }
+      #side { width:100%; max-height:34dvh; border-left:none; border-top:1px solid rgba(255,255,255,.12); }
       .grid2 { grid-template-columns:repeat(4,1fr); }
       .grid2 .full { grid-column:span 2; }
-      .glassBtn { width:50px; height:50px; border-radius:14px; }
-      .glassBtn svg { width:22px; height:22px; }
+      .glassBtn { width:54px; height:54px; border-radius:15px; }
     }
   </style>
 </head>
@@ -121,10 +125,11 @@
           <button class="danger full" id="attackBtn">اشتباك مجاور</button>
           <button class="ok full" id="moveBtn">نقل جنود</button>
         </div>
+        <div class="cityQuick" id="myCitiesBar"></div>
       </div>
       <div class="card">
         <h3>السجل</h3>
-        <div id="feed" style="font-size:11px;color:var(--muted);max-height:140px;overflow-y:auto;"></div>
+        <div id="feed" style="font-size:11px;color:var(--muted);max-height:130px;overflow-y:auto;"></div>
       </div>
     </aside>
 
@@ -135,7 +140,7 @@
         <button id="zoomOut">-</button>
         <button id="zoomReset">توسيط</button>
       </div>
-      <div class="hint">اسحب للتنقل • اضغط إقليم</div>
+      <div class="hint">اضغط أي مدينة للتبديل • اسحب للتنقل</div>
     </div>
   </div>
 </div>
@@ -167,46 +172,42 @@
 <div class="backdrop" id="battleModal">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;color:var(--gold)" id="battleTitle">ميدان القتال (120° POV)</h3>
+      <h3 style="margin:0;color:var(--gold)" id="battleTitle">ميدان القتال المفتوح</h3>
       <button id="retreatBtn">انسحاب</button>
     </div>
 
     <div class="arenaStage">
-      <canvas id="battleCanvas" width="900" height="430"></canvas>
-      <div class="hudPad">
-        <div class="moveCluster">
-          <button class="glassBtn" id="mbLeft" title="تراجع">
-            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-            <span>تراجع</span>
-          </button>
-          <button class="glassBtn" id="mbRight" title="تقدم">
-            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-            <span>تقدم</span>
-          </button>
-        </div>
+      <canvas id="battleCanvas" width="980" height="480"></canvas>
 
-        <div class="actionCluster">
-          <button class="glassBtn sword" id="mbSlash" title="ضربة أفقية">
-            <svg viewBox="0 0 24 24"><path d="M4 20l11-11m-2-2l4-4 3 3-4 4M8 14l2 2"/></svg>
+      <div class="orderBar">
+        <button class="orderBtn active" data-order="advance">أمر: تقدم</button>
+        <button class="orderBtn" data-order="hold">أمر: ثبات</button>
+        <button class="orderBtn" data-order="flank">أمر: التفاف</button>
+      </div>
+
+      <div class="hudPad">
+        <div class="combatCluster">
+          <button class="glassBtn sword" id="btnHoriz" title="هجوم أفقي">
+            <svg viewBox="0 0 24 24"><path d="M3 12h15m-3-4l4 4-4 4"/></svg>
             <span>أفقي</span>
           </button>
-          <button class="glassBtn sword" id="mbOverhead" title="ضربة علوية">
-            <svg viewBox="0 0 24 24"><path d="M12 3v14m0-14l-4 4m4-4l4 4M7 20h10"/></svg>
+          <button class="glassBtn sword" id="btnSide" title="هجوم جانبي">
+            <svg viewBox="0 0 24 24"><path d="M4 19L19 5m-8 0h8v8"/></svg>
+            <span>جانبي</span>
+          </button>
+          <button class="glassBtn sword" id="btnOver" title="هجوم علوي">
+            <svg viewBox="0 0 24 24"><path d="M12 3v15m-4-4l4 4 4-4"/></svg>
             <span>علوي</span>
           </button>
-          <button class="glassBtn shield" id="mbGuard" title="صد بالدرع">
+          <button class="glassBtn shield" id="btnGuard" title="صد">
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z"/></svg>
             <span>صد</span>
-          </button>
-          <button class="glassBtn horse" id="mbCharge" title="شحن الخيالة">
-            <svg viewBox="0 0 24 24"><path d="M4 19h14l2-5-4-3-1-5-4 1-3 4-4 1 1 3-1 5z"/><circle cx="15" cy="8" r="1"/></svg>
-            <span>خيل</span>
           </button>
         </div>
       </div>
     </div>
 
-    <div class="log" id="battleLog">منظور 120° أمامي علوي: راقب الدائرة الحمراء لضربة العدو واصدّها بالدرع أو اشحن بالخيل.</div>
+    <div class="log" id="battleLog">الجيوش تتقاتل تلقائياً — حمراء (صعبة/صغيرة)، صفراء (متوسطة)، خضراء (سهلة/أكبر).</div>
   </div>
 </div>
 
@@ -241,13 +242,13 @@ const SFX = (() => {
   function swing() {
     play('swing', () => {
       const c = ensure(); if (!c) return;
-      const len = Math.floor(c.sampleRate * 0.13);
+      const len = Math.floor(c.sampleRate * 0.12);
       const buf = c.createBuffer(1, len, c.sampleRate);
       const d = buf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
       const src = c.createBufferSource(); src.buffer = buf;
-      const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(760, c.currentTime); flt.frequency.exponentialRampToValueAtTime(210, c.currentTime + 0.13);
-      const g = c.createGain(); g.gain.setValueAtTime(0.24, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.13);
+      const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(760, c.currentTime); flt.frequency.exponentialRampToValueAtTime(210, c.currentTime + 0.12);
+      const g = c.createGain(); g.gain.setValueAtTime(0.22, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.12);
       src.connect(flt).connect(g).connect(c.destination); src.start();
     });
   }
@@ -257,9 +258,9 @@ const SFX = (() => {
       const t = c.currentTime;
       const osc = c.createOscillator(); osc.type = parry ? 'triangle' : 'sawtooth';
       osc.frequency.setValueAtTime(parry ? 1720 : 940, t);
-      osc.frequency.exponentialRampToValueAtTime(parry ? 680 : 310, t + 0.16);
-      const g = c.createGain(); g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-      osc.connect(g).connect(c.destination); osc.start(t); osc.stop(t + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(parry ? 680 : 310, t + 0.15);
+      const g = c.createGain(); g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      osc.connect(g).connect(c.destination); osc.start(t); osc.stop(t + 0.17);
     });
   }
   function hit() { play('hit', () => clash(false)); }
@@ -300,7 +301,7 @@ let state, selectedId = 'tangier';
 let cam = { x:0, y:0, scale:0.36 };
 let drag = { active:false, sx:0, sy:0, cx:0, cy:0, moved:false };
 let moveCtx = { from:null, to:null }, atkCtx = { from:null, to:null };
-let mb = null, animId = null, lastTs = 0;
+let arena = null, animId = null, lastTs = 0;
 
 const canvas = document.getElementById('mapCanvas');
 const ctx = canvas.getContext('2d');
@@ -387,8 +388,8 @@ function drawMap() {
     const p = iso(c.x, c.y);
     const col = c.owner === 'player' ? LEADERS[state.leader].color : c.owner === 'ally' ? '#14b8a6' : '#b93838';
     if (c.id === selectedId) {
-      ctx.beginPath(); ctx.ellipse(p.x, p.y+12, 112, 56, 0, 0, Math.PI*2);
-      ctx.strokeStyle = '#f8dc75'; ctx.lineWidth = 8; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(p.x, p.y+12, 118, 60, 0, 0, Math.PI*2);
+      ctx.strokeStyle = '#f8dc75'; ctx.lineWidth = 9; ctx.stroke();
     }
     ctx.fillStyle = '#151f26'; ctx.strokeStyle = col; ctx.lineWidth = 7;
     ctx.fillRect(p.x-72, p.y-38, 144, 62); ctx.strokeRect(p.x-72, p.y-38, 144, 62);
@@ -420,6 +421,17 @@ function renderAll() {
   document.getElementById('fortBtn').disabled = !mine || state.gold < 35;
   document.getElementById('attackBtn').disabled = !mine || c.troops < 2 || !neighbors(c.id).some(id => getCity(id).owner === 'enemy');
   document.getElementById('moveBtn').disabled = !mine || c.troops < 2 || !state.cities.some(x => x.owner === 'player' && x.id !== c.id);
+
+  // أزرار سريعة للتنقل بين مدنك + كل المدن
+  const bar = document.getElementById('myCitiesBar');
+  bar.innerHTML = '';
+  state.cities.forEach(city => {
+    const b = document.createElement('button');
+    b.textContent = city.name;
+    if (city.id === selectedId) b.className = 'active';
+    b.onclick = () => { selectedId = city.id; renderAll(); };
+    bar.appendChild(b);
+  });
 }
 
 canvas.addEventListener('pointerdown', e => { drag = { active:true, sx:e.clientX, sy:e.clientY, cx:cam.x, cy:cam.y, moved:false }; });
@@ -435,8 +447,13 @@ window.addEventListener('pointerup', e => {
   if (moved) return;
   const r = canvas.getBoundingClientRect();
   const wx = (e.clientX - r.left - cam.x) / cam.scale, wy = (e.clientY - r.top - cam.y) / cam.scale;
-  const hit = state.cities.find(c => { const p = iso(c.x, c.y); return Math.hypot(p.x - wx, p.y - wy) < 110; });
-  if (hit) { selectedId = hit.id; renderAll(); }
+  let best = null, bestD = 165;
+  for (const c of state.cities) {
+    const p = iso(c.x, c.y);
+    const d = Math.hypot(p.x - wx, p.y - wy);
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  if (best) { selectedId = best.id; renderAll(); }
 });
 
 document.getElementById('soundBtn').onclick = (e) => { e.target.textContent = SFX.toggle() ? '🔊 صوت' : '🔇 صامت'; };
@@ -469,78 +486,21 @@ document.getElementById('confirmMove').onclick = () => {
   document.getElementById('moveModal').classList.remove('show'); renderAll();
 };
 
-// --- منظور 120° POV شبه ثلاثي الأبعاد + ضربات العدو الدائرية ---
-function project120(wx, wz, wy = 0) {
+// --- ميدان مفتوح + كاميرا أمامية + ذكاء اصطناعي يتقاتل تلقائياً ---
+function projectFront(wx, wz) {
   const cx = bCanvas.width / 2;
-  const horizon = 135;
-  const depth = Math.max(0.35, 1 - wz * 0.58);
-  const spread = 1.15; // زاوية واسعة قريبة من 120° POV
-  const sx = cx + (wx - 0.5) * bCanvas.width * spread * depth;
-  const sy = horizon + wz * (bCanvas.height - horizon - 24) - wy * depth;
-  return { x: sx, y: sy, scale: depth * 1.48 };
+  const horizon = 128;
+  const depth = Math.max(0.32, 1 - wz * 0.62);
+  const spread = 1.48; // ميدان مفتوح من الأمام
+  return {
+    x: cx + (wx - 0.5) * bCanvas.width * spread * depth,
+    y: horizon + wz * (bCanvas.height - horizon - 20),
+    scale: depth * 1.42
+  };
 }
 
-function spawnSparks(x, y, color, n = 28) {
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 8.5;
-    mb.sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2.6, life: 1, color });
-  }
-}
-
-function drawWarriorPOV(wx, wz, dir, color, isLeader, stateObj, mounted = false) {
-  const p = project120(wx, wz, 0);
-  const s = p.scale;
-  bCtx.save();
-  bCtx.translate(p.x, p.y);
-
-  // ظل إيزومتري
-  bCtx.fillStyle = 'rgba(0,0,0,.45)';
-  bCtx.beginPath(); bCtx.ellipse(0, 6 * s, (mounted ? 44 : 24) * s, 10 * s, 0, 0, Math.PI * 2); bCtx.fill();
-
-  if (mounted) {
-    // حصان شحن
-    bCtx.fillStyle = '#4a2e1b';
-    bCtx.beginPath(); bCtx.ellipse(0, -16 * s, 36 * s, 16 * s, 0, 0, Math.PI * 2); bCtx.fill();
-    bCtx.fillStyle = '#331e12';
-    bCtx.fillRect(dir * 20 * s, -34 * s, 14 * s, 26 * s);
-  }
-
-  const baseY = mounted ? -28 * s : 0;
-  // عباءة
-  bCtx.fillStyle = color;
-  bCtx.beginPath();
-  bCtx.moveTo(-dir * 12 * s, baseY - 34 * s);
-  bCtx.lineTo(-dir * 30 * s, baseY + 18 * s);
-  bCtx.lineTo(dir * 10 * s, baseY + 18 * s);
-  bCtx.closePath(); bCtx.fill();
-
-  // درع الجسم
-  bCtx.fillStyle = '#2d3b48';
-  bCtx.fillRect((-13 * s), baseY - 40 * s, 26 * s, 46 * s);
-
-  // خوذة
-  bCtx.fillStyle = '#d4af37';
-  bCtx.beginPath(); bCtx.arc(0, baseY - 54 * s, (isLeader ? 14 : 10) * s, 0, Math.PI * 2); bCtx.fill();
-
-  // ترس الصد
-  if (stateObj.guard) {
-    bCtx.strokeStyle = '#7dd3fc'; bCtx.lineWidth = 4 * s;
-    bCtx.fillStyle = 'rgba(125,211,252,.26)';
-    bCtx.beginPath(); bCtx.arc(dir * 20 * s, baseY - 20 * s, 22 * s, -1.2, 1.2);
-    bCtx.fill(); bCtx.stroke();
-  }
-
-  // سيف
-  const atk = stateObj.atkTimer > 0;
-  const ang = atk ? dir * (stateObj.atkDir === 'over' ? 1.35 : -0.95) : dir * -0.45;
-  bCtx.save();
-  bCtx.translate(dir * 16 * s, baseY - 24 * s);
-  bCtx.rotate(ang);
-  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -3 * s, (isLeader ? 62 : 44) * s, 6 * s);
-  bCtx.fillStyle = '#d4af37'; bCtx.fillRect(-4 * s, -10 * s, 8 * s, 20 * s);
-  bCtx.restore();
-
-  bCtx.restore();
+function makeUnit(side, x, z, isLeader = false) {
+  return { side, x, z, hp: isLeader ? 140 : 65, maxHp: isLeader ? 140 : 65, isLeader, atkTimer: 0, cd: 0.5 + Math.random() * 0.8, guard: 0 };
 }
 
 function startBattle(fromId, enemyId, defending = false) {
@@ -552,222 +512,238 @@ function startBattle(fromId, enemyId, defending = false) {
 
   const pTroops = defending ? from.troops : Math.max(1, from.troops - 1);
   const eTroops = defending ? Math.max(1, enemy.troops - 1) : enemy.troops;
-  mb = {
+  const pUnits = [makeUnit('p', 0.56, 0.82, true)];
+  const eUnits = [makeUnit('e', 0.44, 0.34, true)];
+  for (let i = 0; i < Math.min(5, Math.ceil(pTroops / 5)); i++) pUnits.push(makeUnit('p', 0.25 + i * 0.13, 0.88 + (i % 2) * 0.06));
+  for (let i = 0; i < Math.min(5, Math.ceil(eTroops / 5)); i++) eUnits.push(makeUnit('e', 0.25 + i * 0.13, 0.24 + (i % 2) * 0.06));
+
+  arena = {
     fromId: from.id, enemyId: enemy.id, enemyLeader: enemy.leader, defending,
     pTroops, eTroops, pMax: pTroops, eMax: eTroops,
-    pHp: 100, eHp: 100, pStam: 100,
-    px: 0.68, pz: 0.72, ex: 0.32, ez: 0.56,
-    keys: {},
-    pAtkTimer: 0, pAtkDir: 'side', pGuard: false, pCharge: 0,
-    eTelegraph: 0, eTelegraphMax: 0.85, eAtkTimer: 0, eAtkDir: 'side', eGuard: false, eCooldown: 1.1,
-    hitstop: 0, shake: 0, sparks: [], banner: 'التحام 120°!', bannerTimer: 1.2, done: false
+    order: 'advance', pUnits, eUnits,
+    pAtkTimer: 0, pAtkKind: 'horiz', pGuardTimer: 0,
+    eRing: null, // { kind: 'red'|'yellow'|'green', timer, max, dmg, radius }
+    hitstop: 0, shake: 0, sparks: [], banner: 'التحام!', bannerTimer: 1.1, done: false
   };
   document.getElementById('battleTitle').textContent = defending ? `دفاع ${from.name}` : `ميدان: ${from.name} ← ${enemy.name}`;
-  document.getElementById('battleLog').textContent = `راقب الدائرة الحمراء حول ${LEADERS[enemy.leader].name} واصدّها بالدرع.`;
+  document.getElementById('battleLog').textContent = 'الجيوش تتقاتل تلقائياً — اختر أمر الجيوش أو صدّ الدائرة.';
   document.getElementById('battleModal').classList.add('show');
   lastTs = performance.now();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loopBattle);
 }
 
-function finishBattle(playerWon) {
-  if (mb.done) return;
-  mb.done = true;
-  mb.banner = playerWon ? 'نصر في الميدان!' : 'هزيمة وتراجع!';
-  mb.bannerTimer = 1.6;
-  const cityA = getCity(mb.fromId), cityB = getCity(mb.enemyId);
-  const eL = LEADERS[mb.enemyLeader];
-  const remP = Math.max(1, Math.round((mb.pHp / 100) * mb.pMax));
-  const remE = Math.max(1, Math.round((mb.eHp / 100) * mb.eMax));
+function spawnSparks(x, y, color, n = 22) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 2.2 + Math.random() * 7.5;
+    arena.sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2.2, life: 1, color });
+  }
+}
 
-  if (!mb.defending) {
+function finishBattle(playerWon) {
+  if (arena.done) return;
+  arena.done = true;
+  arena.banner = playerWon ? 'نصر في الميدان!' : 'تراجع وهزيمة!';
+  arena.bannerTimer = 1.5;
+  const cityA = getCity(arena.fromId), cityB = getCity(arena.enemyId);
+  const eL = LEADERS[arena.enemyLeader];
+  const aliveP = arena.pUnits.filter(u => u.hp > 0).length;
+  const aliveE = arena.eUnits.filter(u => u.hp > 0).length;
+  const remP = Math.max(1, Math.round((aliveP / arena.pUnits.length) * arena.pMax));
+  const remE = Math.max(1, Math.round((aliveE / arena.eUnits.length) * arena.eMax));
+
+  if (!arena.defending) {
     if (playerWon) {
       cityA.troops = Math.max(1, cityA.troops - remP);
       cityB.owner = 'player'; cityB.leader = state.leader; cityB.troops = Math.max(3, remP);
-      addLog(`فتح ${cityB.name} في معركة ماوند!`); selectedId = cityB.id;
+      addLog(`فتح ${cityB.name}!`); selectedId = cityB.id;
     } else { cityA.troops = 1; cityB.troops = remE; addLog(`انكسر جيشك أمام ${cityB.name}.`); }
   } else {
     if (playerWon) { cityA.troops = Math.max(2, remP); cityB.troops = 1; addLog(`صددت الهجوم عن ${cityA.name}!`); }
-    else { cityA.owner = 'enemy'; cityA.leader = eL.bloc==='west'?'caesar':'genghis'; cityA.troops = Math.max(3, remE); addLog(`سقطت ${cityA.name} بيد ${eL.name}.`); }
+    else { cityA.owner = 'enemy'; cityA.leader = eL.bloc==='west'?'caesar':'genghis'; cityA.troops = Math.max(3, remE); addLog(`سقطت ${cityA.name}.`); }
   }
   setTimeout(() => {
-    cancelAnimationFrame(animId); mb = null;
+    cancelAnimationFrame(animId); arena = null;
     document.getElementById('battleModal').classList.remove('show'); renderAll();
-  }, 1100);
+  }, 1050);
 }
 
-function stepBattle(dt) {
-  if (mb.hitstop > 0) { mb.hitstop -= dt; return; }
-  if (mb.bannerTimer > 0) mb.bannerTimer -= dt;
+function stepAIUnits(units, foes, dt, isPlayerSide) {
+  for (const u of units) {
+    if (u.hp <= 0) continue;
+    const aliveFoes = foes.filter(f => f.hp > 0);
+    if (!aliveFoes.length) continue;
+    let target = aliveFoes[0], best = 999;
+    for (const f of aliveFoes) {
+      const d = Math.hypot(f.x - u.x, f.z - u.z);
+      if (d < best) { best = d; target = f; }
+    }
+    const desiredDist = arena.order === 'hold' && isPlayerSide ? 0.25 : 0.08;
+    if (best > desiredDist) {
+      const spd = (arena.order === 'flank' && isPlayerSide ? 0.24 : 0.16) * dt;
+      u.x += ((target.x - u.x) / (best || 1)) * spd;
+      u.z += ((target.z - u.z) / (best || 1)) * spd;
+    }
+    u.cd -= dt;
+    if (u.atkTimer > 0) u.atkTimer -= dt;
+    if (best < 0.12 && u.cd <= 0) {
+      u.cd = 0.9 + Math.random() * 0.5;
+      u.atkTimer = 0.24;
+      target.hp -= isPlayerSide ? 11 : 9;
+      const p = projectFront(target.x, target.z);
+      spawnSparks(p.x, p.y - 25, '#ffd166', 7);
+      if (Math.random() < 0.25) SFX.clash(false);
+    }
+  }
+}
 
-  const pL = LEADERS[state.leader], eL = LEADERS[mb.enemyLeader];
-  mb.pGuard = !!mb.keys.guard && mb.pStam > 5;
-  mb.pStam = mb.pGuard ? Math.max(0, mb.pStam - 22 * dt) : Math.min(100, mb.pStam + 18 * dt);
+function stepArena(dt) {
+  if (arena.hitstop > 0) { arena.hitstop -= dt; return; }
+  if (arena.bannerTimer > 0) arena.bannerTimer -= dt;
+  if (arena.pAtkTimer > 0) arena.pAtkTimer -= dt;
+  if (arena.pGuardTimer > 0) arena.pGuardTimer -= dt;
 
-  const speed = mb.pCharge > 0 ? 0.56 : 0.28;
-  if (mb.pCharge > 0) mb.pCharge -= dt;
-  if (mb.keys.left) mb.px += speed * dt;
-  if (mb.keys.right) mb.px -= speed * dt;
-  mb.px = Math.max(0.18, Math.min(0.84, mb.px));
+  stepAIUnits(arena.pUnits, arena.eUnits, dt, true);
+  stepAIUnits(arena.eUnits, arena.pUnits, dt, false);
 
-  const dist = Math.hypot(mb.px - mb.ex, mb.pz - mb.ez);
+  // توليد دائرة هجوم العدو: حمراء صغيرة صعبة، صفراء متوسطة، خضراء كبيرة سهلة
+  if (!arena.eRing && Math.random() < dt * 0.85) {
+    const rPick = Math.random();
+    if (rPick < 0.35) arena.eRing = { kind:'red', label:'أحمر (دقيق)', timer:0.65, max:0.65, dmg:24, radius:38, color:'#ef4444' };
+    else if (rPick < 0.7) arena.eRing = { kind:'yellow', label:'أصفر (متوسط)', timer:0.95, max:0.95, dmg:15, radius:56, color:'#eab308' };
+    else arena.eRing = { kind:'green', label:'أخضر (سهل)', timer:1.25, max:1.25, dmg:10, radius:76, color:'#22c55e' };
+    SFX.swing();
+  }
 
-  if (mb.pAtkTimer > 0) {
-    mb.pAtkTimer -= dt;
-    if (!mb.pHitDone && mb.pAtkTimer < 0.16 && dist < 0.26) {
-      mb.pHitDone = true;
-      const bonus = (mb.pCharge > 0 ? 14 : 0) + (mb.pAtkDir === 'over' ? pL.strike : pL.flank);
-      const hitPos = project120(mb.ex, mb.ez, 34);
-      if (mb.eGuard) {
-        mb.hitstop = 0.08; mb.shake = 0.9; SFX.clash(true);
-        spawnSparks(hitPos.x, hitPos.y, '#7dd3fc', 24);
-        document.getElementById('battleLog').textContent = 'العدو صد ضربتك! غيّر اتجاهك أو اشحن.';
+  if (arena.eRing) {
+    arena.eRing.timer -= dt;
+    if (arena.eRing.timer <= 0) {
+      const pLead = arena.pUnits[0];
+      const pos = projectFront(pLead.x, pLead.z);
+      if (arena.pGuardTimer > 0) {
+        arena.hitstop = 0.08; arena.shake = 0.85; SFX.clash(true);
+        spawnSparks(pos.x, pos.y - 25, '#7dd3fc', 30);
+        arena.eUnits.forEach(u => { if (u.hp > 0) u.hp -= 16; });
+        document.getElementById('battleLog').textContent = `صدّت الدائرة (${arena.eRing.label}) وردّ جيشك!`;
       } else {
-        const dmg = 16 + bonus;
-        mb.eHp = Math.max(0, mb.eHp - dmg);
-        mb.hitstop = 0.06; mb.shake = 1.0; SFX.hit();
-        spawnSparks(hitPos.x, hitPos.y, '#ffd166', 28);
-        document.getElementById('battleLog').textContent = `أصبت العدو بـ ${dmg} ضرر!`;
+        pLead.hp -= arena.eRing.dmg;
+        arena.hitstop = 0.06; arena.shake = 1.0; SFX.hit();
+        spawnSparks(pos.x, pos.y - 25, arena.eRing.color, 20);
+        document.getElementById('battleLog').textContent = `أصابتك دائرة ${arena.eRing.label} بـ ${arena.eRing.dmg} ضرر!`;
       }
+      arena.eRing = null;
     }
   }
 
-  // اقتراب العدو وتجهيز الدائرة الحمراء قبل الضربة
-  if (dist > 0.19 && mb.eTelegraph <= 0) {
-    mb.ex += Math.sign(mb.px - mb.ex) * 0.17 * dt;
-    mb.ez += Math.sign(mb.pz - mb.ez) * 0.11 * dt;
-  }
-  mb.eGuard = dist < 0.25 && mb.pAtkTimer > 0.12 && Math.random() < 0.04;
-  mb.eCooldown -= dt;
+  const pAlive = arena.pUnits.filter(u => u.hp > 0).length;
+  const eAlive = arena.eUnits.filter(u => u.hp > 0).length;
+  if (!arena.done && (eAlive === 0 || pAlive === 0)) finishBattle(eAlive === 0);
+}
 
-  if (dist < 0.25 && mb.eCooldown <= 0 && mb.eTelegraph <= 0 && mb.eAtkTimer <= 0) {
-    mb.eTelegraph = mb.eTelegraphMax;
-    mb.eAtkDir = Math.random() < 0.5 ? 'over' : 'side';
-    mb.eCooldown = 1.25;
+function drawUnitPOV(u, color) {
+  const p = projectFront(u.x, u.z);
+  const s = p.scale;
+  bCtx.save(); bCtx.translate(p.x, p.y);
+  bCtx.fillStyle = 'rgba(0,0,0,.42)';
+  bCtx.beginPath(); bCtx.ellipse(0, 5*s, (u.isLeader?26:16)*s, 7*s, 0, 0, Math.PI*2); bCtx.fill();
+  bCtx.fillStyle = color;
+  bCtx.fillRect((-10*s), (-36*s), 20*s, 38*s);
+  bCtx.fillStyle = '#d4af37';
+  bCtx.beginPath(); bCtx.arc(0, (-46*s), (u.isLeader?11:7.5)*s, 0, Math.PI*2); bCtx.fill();
+  const dir = u.side === 'p' ? -1 : 1;
+  const ang = u.atkTimer > 0 ? dir * 1.15 : dir * -0.4;
+  bCtx.save(); bCtx.translate(dir*12*s, -22*s); bCtx.rotate(ang);
+  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -2.5*s, (u.isLeader?46:30)*s, 5*s);
+  bCtx.restore();
+  if (u.side === 'p' && arena.pGuardTimer > 0 && u.isLeader) {
+    bCtx.strokeStyle = '#7dd3fc'; bCtx.lineWidth = 4;
+    bCtx.beginPath(); bCtx.arc(0, -24*s, 34*s, 0, Math.PI*2); bCtx.stroke();
   }
-
-  if (mb.eTelegraph > 0) {
-    mb.eTelegraph -= dt;
-    if (mb.eTelegraph <= 0) {
-      mb.eAtkTimer = 0.30; mb.eHitDone = false; SFX.swing();
-    }
-  }
-
-  if (mb.eAtkTimer > 0) {
-    mb.eAtkTimer -= dt;
-    if (!mb.eHitDone && mb.eAtkTimer < 0.16 && dist < 0.27) {
-      mb.eHitDone = true;
-      const pPos = project120(mb.px, mb.pz, 34);
-      if (mb.pGuard) {
-        mb.hitstop = 0.09; mb.shake = 0.85; SFX.clash(true);
-        mb.ex = Math.max(0.16, mb.ex - 0.14);
-        spawnSparks(pPos.x, pPos.y, '#7dd3fc', 38);
-        document.getElementById('battleLog').textContent = 'صدّ متقن داخل الدائرة! العدو ارتد للخلف.';
-      } else {
-        const dmg = Math.max(6, 13 + eL.strike - Math.floor(pL.parry / 2));
-        mb.pHp = Math.max(0, mb.pHp - dmg);
-        mb.hitstop = 0.06; mb.shake = 1.1; SFX.hit();
-        spawnSparks(pPos.x, pPos.y, '#ef4444', 24);
-        document.getElementById('battleLog').textContent = `تلقيت ${dmg} ضرر من ${eL.name}!`;
-      }
-    }
-  }
-
-  if (!mb.done && (mb.eHp <= 0 || mb.pHp <= 0)) finishBattle(mb.eHp <= 0);
+  bCtx.restore();
 }
 
 function loopBattle(ts) {
-  if (!mb) return;
+  if (!arena) return;
   const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
-  stepBattle(dt);
+  stepArena(dt);
 
-  const sx = mb.shake > 0 ? (Math.random()-0.5)*mb.shake*14 : 0;
-  const sy = mb.shake > 0 ? (Math.random()-0.5)*mb.shake*10 : 0;
+  const sx = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*12 : 0;
+  const sy = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*9 : 0;
   bCtx.save(); bCtx.translate(sx, sy);
 
-  // سماء ومنظور أرض 120° من الأمام والأعلى
-  const sky = bCtx.createLinearGradient(0, 0, 0, 145);
+  const sky = bCtx.createLinearGradient(0, 0, 0, 136);
   sky.addColorStop(0, '#091420'); sky.addColorStop(1, '#3b281c');
-  bCtx.fillStyle = sky; bCtx.fillRect(-20,-20,bCanvas.width+40,165);
+  bCtx.fillStyle = sky; bCtx.fillRect(-20,-20,bCanvas.width+40,156);
+  const ground = bCtx.createLinearGradient(0, 128, 0, bCanvas.height);
+  ground.addColorStop(0, '#1a2c20'); ground.addColorStop(1, '#2c442b');
+  bCtx.fillStyle = ground; bCtx.fillRect(-20,128,bCanvas.width+40,bCanvas.height-108);
 
-  const ground = bCtx.createLinearGradient(0, 135, 0, bCanvas.height);
-  ground.addColorStop(0, '#1a2c20'); ground.addColorStop(1, '#2d442b');
-  bCtx.fillStyle = ground; bCtx.fillRect(-20,135,bCanvas.width+40,bCanvas.height-115);
+  const pL = LEADERS[state.leader], eL = LEADERS[arena.enemyLeader];
+  const all = [
+    ...arena.eUnits.filter(u=>u.hp>0).map(u=>({u,c:u.isLeader?'#991b1b':'#c53939'})),
+    ...arena.pUnits.filter(u=>u.hp>0).map(u=>({u,c:pL.color}))
+  ].sort((a,b)=>a.u.z - b.u.z);
+  all.forEach(item => drawUnitPOV(item.u, item.c));
 
-  // خطوط عمق المنظور
-  bCtx.strokeStyle = 'rgba(212,175,55,.16)'; bCtx.lineWidth = 1.5;
-  for (let i = -4; i <= 4; i++) {
-    bCtx.beginPath(); bCtx.moveTo(bCanvas.width/2 + i*26, 135); bCtx.lineTo(bCanvas.width/2 + i*145, bCanvas.height); bCtx.stroke();
-  }
-
-  // دائرة ضربة العدو التحذيرية
-  const ePos = project120(mb.ex, mb.ez, 0);
-  if (mb.eTelegraph > 0 || mb.eAtkTimer > 0) {
-    const prog = mb.eTelegraph > 0 ? 1 - (mb.eTelegraph / mb.eTelegraphMax) : 1;
-    const rad = (96 - prog * 56) * ePos.scale;
+  if (arena.eRing) {
+    const pLead = arena.pUnits[0];
+    const pos = projectFront(pLead.x, pLead.z);
+    const ratio = Math.max(0.25, arena.eRing.timer / arena.eRing.max);
+    const rad = arena.eRing.radius * ratio * pos.scale;
     bCtx.save();
-    bCtx.beginPath(); bCtx.ellipse(ePos.x, ePos.y + 4, rad * 1.35, rad * 0.62, 0, 0, Math.PI * 2);
-    bCtx.fillStyle = 'rgba(239,68,68,.18)'; bCtx.fill();
-    bCtx.strokeStyle = '#ff5a5a'; bCtx.lineWidth = 4; bCtx.stroke();
-    bCtx.fillStyle = '#fecaca'; bCtx.font = 'bold 14px Tahoma'; bCtx.textAlign = 'center';
-    bCtx.fillText(mb.eAtkDir === 'over' ? 'علوي' : 'أفقي', ePos.x, ePos.y - rad * 0.68);
+    bCtx.beginPath(); bCtx.ellipse(pos.x, pos.y - 10, rad, rad * 0.65, 0, 0, Math.PI * 2);
+    bCtx.fillStyle = arena.eRing.color + '28'; bCtx.fill();
+    bCtx.strokeStyle = arena.eRing.color; bCtx.lineWidth = 4; bCtx.stroke();
+    bCtx.fillStyle = '#fff'; bCtx.font = 'bold 14px Tahoma'; bCtx.textAlign = 'center';
+    bCtx.fillText(arena.eRing.label, pos.x, pos.y - rad * 0.72 - 8);
     bCtx.restore();
   }
 
-  const pL = LEADERS[state.leader], eL = LEADERS[mb.enemyLeader];
-  const actors = [
-    { z: mb.ez - 0.12, draw: () => drawWarriorPOV(mb.ex - 0.08, mb.ez - 0.12, 1, '#991b1b', false, { guard:false, atkTimer:0, atkDir:'side' }) },
-    { z: mb.ez, draw: () => drawWarriorPOV(mb.ex, mb.ez, 1, '#b93838', true, { guard:mb.eGuard, atkTimer:mb.eAtkTimer, atkDir:mb.eAtkDir }) },
-    { z: mb.pz - 0.09, draw: () => drawWarriorPOV(mb.px + 0.09, mb.pz - 0.09, -1, pL.color, false, { guard:false, atkTimer:0, atkDir:'side' }) },
-    { z: mb.pz, draw: () => drawWarriorPOV(mb.px, mb.pz, -1, pL.color, true, { guard:mb.pGuard, atkTimer:mb.pAtkTimer, atkDir:mb.pAtkDir }, mb.pCharge > 0) }
-  ].sort((a, b) => a.z - b.z);
-  actors.forEach(a => a.draw());
+  arena.sparks.forEach(sp => { sp.x+=sp.vx; sp.y+=sp.vy; sp.vy+=0.24; sp.life-=0.045; bCtx.fillStyle=sp.color; bCtx.globalAlpha=Math.max(0,sp.life); bCtx.fillRect(sp.x,sp.y,5,5); });
+  bCtx.globalAlpha = 1; arena.sparks = arena.sparks.filter(sp => sp.life > 0);
 
-  mb.sparks.forEach(sp => { sp.x+=sp.vx; sp.y+=sp.vy; sp.vy+=0.25; sp.life-=0.045; bCtx.fillStyle=sp.color; bCtx.globalAlpha=Math.max(0,sp.life); bCtx.fillRect(sp.x,sp.y,5,5); });
-  bCtx.globalAlpha = 1; mb.sparks = mb.sparks.filter(sp => sp.life > 0);
-
-  // أشرطة الصحة والطاقة
-  bCtx.fillStyle = 'rgba(17,24,39,.75)'; bCtx.fillRect(28,20,250,15); bCtx.fillRect(622,20,250,15);
-  bCtx.fillStyle = '#ef4444'; bCtx.fillRect(28,20,250*(mb.eHp/100),15);
-  bCtx.fillStyle = '#22c55e'; bCtx.fillRect(622,20,250*(mb.pHp/100),15);
-  bCtx.fillStyle = '#eab308'; bCtx.fillRect(622,39,250*(mb.pStam/100),6);
-  bCtx.fillStyle = '#fff'; bCtx.font = 'bold 14px Tahoma'; bCtx.textAlign = 'left';
-  bCtx.fillText(`${eL.name} (${mb.eHp})`, 28, 15);
+  const pHpSum = Math.max(0, Math.round(arena.pUnits.reduce((s,u)=>s+Math.max(0,u.hp),0) / 10));
+  const eHpSum = Math.max(0, Math.round(arena.eUnits.reduce((s,u)=>s+Math.max(0,u.hp),0) / 10));
+  bCtx.fillStyle = '#fff'; bCtx.font = 'bold 15px Tahoma'; bCtx.textAlign = 'left';
+  bCtx.fillText(`${eL.name}: ${eHpSum}`, 24, 28);
   bCtx.textAlign = 'right';
-  bCtx.fillText(`${pL.name} (${mb.pHp})`, 872, 15);
+  bCtx.fillText(`${pL.name}: ${pHpSum}`, 956, 28);
 
-  if (mb.bannerTimer > 0) {
-    bCtx.fillStyle = 'rgba(0,0,0,.68)'; bCtx.fillRect(290, 155, 320, 56);
-    bCtx.strokeStyle = '#d4af37'; bCtx.strokeRect(290, 155, 320, 56);
+  if (arena.bannerTimer > 0) {
+    bCtx.fillStyle = 'rgba(0,0,0,.7)'; bCtx.fillRect(330, 175, 320, 56);
+    bCtx.strokeStyle = '#d4af37'; bCtx.strokeRect(330, 175, 320, 56);
     bCtx.fillStyle = '#f8dc75'; bCtx.font = 'bold 26px Tahoma'; bCtx.textAlign = 'center';
-    bCtx.fillText(mb.banner, 450, 192);
+    bCtx.fillText(arena.banner, 490, 212);
   }
-
-  mb.shake = Math.max(0, mb.shake - 0.08);
+  arena.shake = Math.max(0, arena.shake - 0.08);
   bCtx.restore();
   animId = requestAnimationFrame(loopBattle);
 }
 
-function bindHold(id, key) {
-  const el = document.getElementById(id);
-  const down = e => { e.preventDefault(); el.classList.add('active'); if (mb) mb.keys[key] = true; };
-  const up = () => { el.classList.remove('active'); if (mb) mb.keys[key] = false; };
-  el.onpointerdown = down; el.onpointerup = up; el.onpointerleave = up; el.onpointercancel = up;
+function doAttack(kind) {
+  if (!arena || arena.done) return;
+  arena.pAtkTimer = 0.28; arena.pAtkKind = kind; SFX.swing();
+  const bonus = kind === 'over' ? 8 : kind === 'side' ? 6 : 5;
+  arena.eUnits.forEach(u => { if (u.hp > 0) u.hp -= bonus; });
+  const front = arena.eUnits.find(u => u.hp > 0);
+  if (front) { const p = projectFront(front.x, front.z); spawnSparks(p.x, p.y - 24, '#ffd166', 18); }
+  SFX.clash(false);
 }
-bindHold('mbLeft','left'); bindHold('mbRight','right'); bindHold('mbGuard','guard');
-
-function triggerAtk(dir) {
-  if (!mb || mb.done || mb.pAtkTimer > 0 || mb.pStam < 14) return;
-  mb.pStam -= 14; mb.pAtkTimer = 0.32; mb.pAtkDir = dir; mb.pHitDone = false; SFX.swing();
-}
-document.getElementById('mbSlash').onclick = () => triggerAtk('side');
-document.getElementById('mbOverhead').onclick = () => triggerAtk('over');
-document.getElementById('mbCharge').onclick = () => {
-  if (!mb || mb.done || mb.pStam < 25) return;
-  mb.pStam -= 25; mb.pCharge = 0.65;
-  mb.px = Math.max(0.24, mb.px - 0.22);
-  triggerAtk('side');
+document.getElementById('btnHoriz').onclick = () => doAttack('horiz');
+document.getElementById('btnSide').onclick = () => doAttack('side');
+document.getElementById('btnOver').onclick = () => doAttack('over');
+document.getElementById('btnGuard').onclick = () => {
+  if (!arena || arena.done) return;
+  arena.pGuardTimer = 0.55; SFX.clash(true);
 };
+document.querySelectorAll('.orderBtn').forEach(b => {
+  b.onclick = () => {
+    if (!arena) return;
+    arena.order = b.dataset.order;
+    document.querySelectorAll('.orderBtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  };
+});
 
 document.getElementById('attackBtn').onclick = () => {
   const from = getCity(selectedId), enemies = neighbors(from.id).map(getCity).filter(c => c.owner === 'enemy');
@@ -788,10 +764,8 @@ document.getElementById('cancelAtk').onclick = () => document.getElementById('at
 document.getElementById('confirmAtk').onclick = () => { document.getElementById('attackTargetModal').classList.remove('show'); startBattle(atkCtx.from, atkCtx.to, false); };
 
 document.getElementById('retreatBtn').onclick = () => {
-  if (!mb) return;
-  const cityA = getCity(mb.fromId);
-  if (!mb.defending) cityA.troops = Math.max(1, Math.round((mb.pHp/100)*mb.pMax));
-  cancelAnimationFrame(animId); mb = null;
+  if (!arena) return;
+  cancelAnimationFrame(animId); arena = null;
   document.getElementById('battleModal').classList.remove('show'); renderAll();
 };
 
