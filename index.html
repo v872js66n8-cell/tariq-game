@@ -42,37 +42,37 @@
     .mapHud { position:absolute; bottom:8px; left:8px; display:flex; gap:5px; z-index:4; }
     .hint { position:absolute; bottom:8px; right:8px; background:rgba(16,26,34,.92); padding:5px 9px; border-radius:8px; font-size:10.5px; border:1px solid rgba(255,255,255,.14); }
 
-    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:40; padding:6px; }
+    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:40; padding:6px; }
     .backdrop.show { display:flex; }
-    .modal { width:min(980px,100%); max-height:97dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(212,175,55,.5); border-radius:14px; padding:9px; display:flex; flex-direction:column; gap:7px; }
+    .modal { width:min(1020px,100%); max-height:97dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(212,175,55,.5); border-radius:14px; padding:9px; display:flex; flex-direction:column; gap:7px; }
 
-    .arenaStage { position:relative; width:100%; height:min(68dvh,480px); border-radius:12px; overflow:hidden; border:1px solid rgba(212,175,55,.25); background:#0d1419; }
+    .arenaStage { position:relative; width:100%; height:min(70dvh,510px); border-radius:12px; overflow:hidden; border:1px solid rgba(212,175,55,.25); background:#0d1419; }
     #battleCanvas { width:100%; height:100%; display:block; touch-action:none; }
 
     .orderBar { position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:auto; z-index:5; }
-    .orderBtn { background:rgba(13,22,30,.45); backdrop-filter:blur(4px); border:1px solid rgba(248,220,117,.45); color:#f8dc75; padding:5px 10px; font-size:11px; }
+    .orderBtn { background:rgba(13,22,30,.55); backdrop-filter:blur(4px); border:1px solid rgba(248,220,117,.45); color:#f8dc75; padding:5px 10px; font-size:11px; }
     .orderBtn.active { background:rgba(212,175,55,.35); color:#fff; }
 
     .hudPad {
       position:absolute; inset:0; pointer-events:none;
-      display:flex; align-items:flex-end; justify-content:space-between; padding:12px;
+      display:flex; align-items:flex-end; justify-content:center; padding:14px;
     }
-    .combatCluster { display:flex; gap:8px; pointer-events:auto; align-items:center; margin:0 auto; }
+    .combatCluster { display:flex; gap:10px; pointer-events:auto; align-items:center; }
     .glassBtn {
-      width:62px; height:62px; border-radius:18px; padding:0;
+      width:68px; height:68px; border-radius:20px; padding:0;
       display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-      background:rgba(13, 22, 30, 0.24);
-      backdrop-filter:blur(4px);
-      -webkit-backdrop-filter:blur(4px);
-      border:1px solid rgba(248, 220, 117, 0.45);
-      color:#f8dc75; font-size:10px; box-shadow:0 6px 18px rgba(0,0,0,.28);
+      background:rgba(13, 22, 30, 0.25);
+      backdrop-filter:blur(5px);
+      -webkit-backdrop-filter:blur(5px);
+      border:1px solid rgba(248, 220, 117, 0.5);
+      color:#f8dc75; font-size:10.5px; box-shadow:0 8px 20px rgba(0,0,0,.35);
     }
-    .glassBtn svg { width:26px; height:26px; stroke:currentColor; fill:rgba(248,220,117,.14); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-    .glassBtn.sword { border-color:rgba(248,113,113,.7); color:#fecaca; }
-    .glassBtn.sword svg { fill:rgba(239,68,68,.2); }
-    .glassBtn.shield { border-color:rgba(125,211,252,.75); color:#bae6fd; }
-    .glassBtn.shield svg { fill:rgba(56,189,248,.22); }
-    .glassBtn:active, .glassBtn.active { transform:scale(.94); background:rgba(212,175,55,.35); }
+    .glassBtn svg { width:28px; height:28px; stroke:currentColor; fill:rgba(248,220,117,.14); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .glassBtn.sword { border-color:rgba(248,113,113,.75); color:#fecaca; }
+    .glassBtn.sword svg { fill:rgba(239,68,68,.22); }
+    .glassBtn.shield { border-color:rgba(125,211,252,.85); color:#bae6fd; }
+    .glassBtn.shield svg { fill:rgba(56,189,248,.24); }
+    .glassBtn:active, .glassBtn.active { transform:scale(.93); background:rgba(212,175,55,.38); }
 
     .log { background:var(--panel2); border-radius:8px; padding:7px 9px; font-size:12px; color:var(--text); min-height:36px; border-right:3px solid var(--gold); }
     .targets { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; max-height:170px; overflow-y:auto; }
@@ -83,7 +83,7 @@
       #side { width:100%; max-height:34dvh; border-left:none; border-top:1px solid rgba(255,255,255,.12); }
       .grid2 { grid-template-columns:repeat(4,1fr); }
       .grid2 .full { grid-column:span 2; }
-      .glassBtn { width:54px; height:54px; border-radius:15px; }
+      .glassBtn { width:58px; height:58px; border-radius:16px; }
     }
   </style>
 </head>
@@ -128,8 +128,8 @@
         <div class="cityQuick" id="myCitiesBar"></div>
       </div>
       <div class="card">
-        <h3>السجل</h3>
-        <div id="feed" style="font-size:11px;color:var(--muted);max-height:130px;overflow-y:auto;"></div>
+        <h3>السجل (غارات حية)</h3>
+        <div id="feed" style="font-size:11px;color:var(--muted);max-height:135px;overflow-y:auto;"></div>
       </div>
     </aside>
 
@@ -140,7 +140,7 @@
         <button id="zoomOut">-</button>
         <button id="zoomReset">توسيط</button>
       </div>
-      <div class="hint">اضغط أي مدينة للتبديل • اسحب للتنقل</div>
+      <div class="hint">غارات حية في أي وقت • اضغط أي مدينة للتبديل</div>
     </div>
   </div>
 </div>
@@ -172,12 +172,12 @@
 <div class="backdrop" id="battleModal">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;color:var(--gold)" id="battleTitle">ميدان القتال المفتوح</h3>
+      <h3 style="margin:0;color:var(--gold)" id="battleTitle">منظور المقاتل (1P POV)</h3>
       <button id="retreatBtn">انسحاب</button>
     </div>
 
     <div class="arenaStage">
-      <canvas id="battleCanvas" width="980" height="480"></canvas>
+      <canvas id="battleCanvas" width="1020" height="510"></canvas>
 
       <div class="orderBar">
         <button class="orderBtn active" data-order="advance">أمر: تقدم</button>
@@ -199,7 +199,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 3v15m-4-4l4 4 4-4"/></svg>
             <span>علوي</span>
           </button>
-          <button class="glassBtn shield" id="btnGuard" title="صد">
+          <button class="glassBtn shield" id="btnGuard" title="صد فوري">
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z"/></svg>
             <span>صد</span>
           </button>
@@ -207,7 +207,7 @@
       </div>
     </div>
 
-    <div class="log" id="battleLog">الجيوش تتقاتل تلقائياً — حمراء (صعبة/صغيرة)، صفراء (متوسطة)، خضراء (سهلة/أكبر).</div>
+    <div class="log" id="battleLog">أول ما تطلع الدائرة في المنتصف اضغط (صد) خلال ~1 ثانية!</div>
   </div>
 </div>
 
@@ -279,16 +279,16 @@ const WORLD = { w: 3000, h: 1800 };
 const CITIES_INIT = [
   { id:'tangier', name:'طنجة', x:650, y:1480, owner:'player', leader:'tariq', troops:22, income:25, fort:2 },
   { id:'ceuta', name:'سبتة', x:960, y:1360, owner:'player', leader:'tariq', troops:15, income:20, fort:2 },
-  { id:'algeciras', name:'الجزيرة الخضراء', x:1120, y:1080, owner:'enemy', leader:'caesar', troops:14, income:22, fort:2 },
-  { id:'seville', name:'إشبيلية', x:980, y:760, owner:'enemy', leader:'napoleon', troops:16, income:26, fort:2 },
-  { id:'cordoba', name:'قرطبة', x:1450, y:740, owner:'enemy', leader:'ayyubid', troops:20, income:32, fort:3 },
-  { id:'granada', name:'غرناطة', x:1540, y:1060, owner:'enemy', leader:'genghis', troops:15, income:25, fort:2 },
-  { id:'toledo', name:'طليطلة', x:1680, y:430, owner:'enemy', leader:'caesar', troops:22, income:30, fort:3 },
-  { id:'valencia', name:'بلنسية', x:2240, y:700, owner:'enemy', leader:'napoleon', troops:16, income:26, fort:2 },
-  { id:'zaragoza', name:'سرقسطة', x:2360, y:1160, owner:'enemy', leader:'genghis', troops:18, income:28, fort:2 },
-  { id:'fes', name:'فاس', x:560, y:1660, owner:'ally', leader:'ayyubid', troops:17, income:24, fort:2 },
-  { id:'rome_outpost', name:'مرفأ روما', x:2640, y:420, owner:'enemy', leader:'caesar', troops:20, income:34, fort:3 },
-  { id:'steppe_camp', name:'مضارب السهوب', x:2660, y:1520, owner:'enemy', leader:'genghis', troops:21, income:32, fort:2 }
+  { id:'algeciras', name:'الجزيرة الخضراء', x:1120, y:1080, owner:'enemy', leader:'caesar', troops:19, income:22, fort:2 },
+  { id:'seville', name:'إشبيلية', x:980, y:760, owner:'enemy', leader:'napoleon', troops:21, income:26, fort:2 },
+  { id:'cordoba', name:'قرطبة', x:1450, y:740, owner:'enemy', leader:'ayyubid', troops:25, income:32, fort:3 },
+  { id:'granada', name:'غرناطة', x:1540, y:1060, owner:'enemy', leader:'genghis', troops:20, income:25, fort:2 },
+  { id:'toledo', name:'طليطلة', x:1680, y:430, owner:'enemy', leader:'caesar', troops:27, income:30, fort:3 },
+  { id:'valencia', name:'بلنسية', x:2240, y:700, owner:'enemy', leader:'napoleon', troops:21, income:26, fort:2 },
+  { id:'zaragoza', name:'سرقسطة', x:2360, y:1160, owner:'enemy', leader:'genghis', troops:23, income:28, fort:2 },
+  { id:'fes', name:'فاس', x:560, y:1660, owner:'ally', leader:'ayyubid', troops:18, income:24, fort:2 },
+  { id:'rome_outpost', name:'مرفأ روما', x:2640, y:420, owner:'enemy', leader:'caesar', troops:25, income:34, fort:3 },
+  { id:'steppe_camp', name:'مضارب السهوب', x:2660, y:1520, owner:'enemy', leader:'genghis', troops:26, income:32, fort:2 }
 ];
 const LINKS = [
   ['tangier','ceuta'],['tangier','fes'],['ceuta','algeciras'],['tangier','algeciras'],
@@ -313,13 +313,13 @@ function getCity(id) { return state.cities.find(c => c.id === id); }
 function neighbors(id) { return LINKS.flatMap(([a,b]) => a===id?[b]:b===id?[a]:[]); }
 function addLog(m) {
   state.log.unshift(m);
-  if (state.log.length > 35) state.log.pop();
+  if (state.log.length > 40) state.log.pop();
   document.getElementById('feed').innerHTML = state.log.map(x => `<div style="margin-bottom:4px">• ${x}</div>`).join('');
 }
 
 function resetGame() {
   const leaderKey = document.getElementById('leaderSelect').value;
-  state = { leader: leaderKey, gold: 180, turn: 1, cities: JSON.parse(JSON.stringify(CITIES_INIT)), log: [`بدأت الحملة بقيادة ${LEADERS[leaderKey].name}.`] };
+  state = { leader: leaderKey, gold: 180, turn: 1, cities: JSON.parse(JSON.stringify(CITIES_INIT)), log: [`بدأت الحملة بقيادة ${LEADERS[leaderKey].name} — الغارات الحية مفعّلة.`] };
   state.cities.filter(c => c.owner === 'player').forEach(c => c.leader = leaderKey);
   selectedId = 'tangier';
   centerCam(); renderAll();
@@ -353,7 +353,7 @@ function dispatchReinforcements(targetCity, side) {
   );
   if (!donors.length) return;
   donors.sort((a,b) => Math.hypot(a.x-targetCity.x, a.y-targetCity.y) - Math.hypot(b.x-targetCity.x, b.y-targetCity.y));
-  const donor = donors[0], sent = Math.min(6, Math.floor(donor.troops * 0.35));
+  const donor = donors[0], sent = Math.min(7, Math.floor(donor.troops * 0.4));
   donor.troops -= sent; targetCity.troops += sent;
   addLog(`دعم AI: ${sent} جنود من ${donor.name} إلى ${targetCity.name}.`);
 }
@@ -422,7 +422,6 @@ function renderAll() {
   document.getElementById('attackBtn').disabled = !mine || c.troops < 2 || !neighbors(c.id).some(id => getCity(id).owner === 'enemy');
   document.getElementById('moveBtn').disabled = !mine || c.troops < 2 || !state.cities.some(x => x.owner === 'player' && x.id !== c.id);
 
-  // أزرار سريعة للتنقل بين مدنك + كل المدن
   const bar = document.getElementById('myCitiesBar');
   bar.innerHTML = '';
   state.cities.forEach(city => {
@@ -486,21 +485,18 @@ document.getElementById('confirmMove').onclick = () => {
   document.getElementById('moveModal').classList.remove('show'); renderAll();
 };
 
-// --- ميدان مفتوح + كاميرا أمامية + ذكاء اصطناعي يتقاتل تلقائياً ---
-function projectFront(wx, wz) {
-  const cx = bCanvas.width / 2;
-  const horizon = 128;
-  const depth = Math.max(0.32, 1 - wz * 0.62);
-  const spread = 1.48; // ميدان مفتوح من الأمام
+// --- منظور المقاتل (1P POV) + صد فوري ~1 ثانية + أعداء أقوى ---
+function makeEnemyFighter(offsetX, depth, isChampion = false) {
   return {
-    x: cx + (wx - 0.5) * bCanvas.width * spread * depth,
-    y: horizon + wz * (bCanvas.height - horizon - 20),
-    scale: depth * 1.42
+    x: offsetX,
+    z: depth,
+    hp: isChampion ? 150 : 85,
+    maxHp: isChampion ? 150 : 85,
+    isChampion,
+    atkTimer: 0,
+    cd: 0.9 + Math.random() * 1.1,
+    bob: Math.random() * 6
   };
-}
-
-function makeUnit(side, x, z, isLeader = false) {
-  return { side, x, z, hp: isLeader ? 140 : 65, maxHp: isLeader ? 140 : 65, isLeader, atkTimer: 0, cd: 0.5 + Math.random() * 0.8, guard: 0 };
 }
 
 function startBattle(fromId, enemyId, defending = false) {
@@ -512,153 +508,173 @@ function startBattle(fromId, enemyId, defending = false) {
 
   const pTroops = defending ? from.troops : Math.max(1, from.troops - 1);
   const eTroops = defending ? Math.max(1, enemy.troops - 1) : enemy.troops;
-  const pUnits = [makeUnit('p', 0.56, 0.82, true)];
-  const eUnits = [makeUnit('e', 0.44, 0.34, true)];
-  for (let i = 0; i < Math.min(5, Math.ceil(pTroops / 5)); i++) pUnits.push(makeUnit('p', 0.25 + i * 0.13, 0.88 + (i % 2) * 0.06));
-  for (let i = 0; i < Math.min(5, Math.ceil(eTroops / 5)); i++) eUnits.push(makeUnit('e', 0.25 + i * 0.13, 0.24 + (i % 2) * 0.06));
+  const enemies = [
+    makeEnemyFighter(0, 0.36, true),
+    makeEnemyFighter(-0.22, 0.48, false),
+    makeEnemyFighter(0.22, 0.48, false),
+    makeEnemyFighter(-0.11, 0.62, false),
+    makeEnemyFighter(0.11, 0.62, false)
+  ];
 
   arena = {
     fromId: from.id, enemyId: enemy.id, enemyLeader: enemy.leader, defending,
     pTroops, eTroops, pMax: pTroops, eMax: eTroops,
-    order: 'advance', pUnits, eUnits,
-    pAtkTimer: 0, pAtkKind: 'horiz', pGuardTimer: 0,
-    eRing: null, // { kind: 'red'|'yellow'|'green', timer, max, dmg, radius }
-    hitstop: 0, shake: 0, sparks: [], banner: 'التحام!', bannerTimer: 1.1, done: false
+    pHp: 120, pMaxHp: 120,
+    order: 'advance', enemies,
+    pAtkTimer: 0, pAtkKind: 'horiz', pGuardWindow: 0,
+    ring: null, // { kind, label, timer, max, dmg, radius, color, parried }
+    nextRingIn: 1.3,
+    walkPhase: 0, hitstop: 0, shake: 0, sparks: [],
+    banner: 'منظور القتال!', bannerTimer: 1.1, done: false
   };
   document.getElementById('battleTitle').textContent = defending ? `دفاع ${from.name}` : `ميدان: ${from.name} ← ${enemy.name}`;
-  document.getElementById('battleLog').textContent = 'الجيوش تتقاتل تلقائياً — اختر أمر الجيوش أو صدّ الدائرة.';
+  document.getElementById('battleLog').textContent = 'انتظر الدائرة في المنتصف واضغط (صد) خلال ثانية تقريباً!';
   document.getElementById('battleModal').classList.add('show');
   lastTs = performance.now();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loopBattle);
 }
 
-function spawnSparks(x, y, color, n = 22) {
+function spawnSparks(x, y, color, n = 26) {
   for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, sp = 2.2 + Math.random() * 7.5;
-    arena.sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2.2, life: 1, color });
+    const a = Math.random() * Math.PI * 2, sp = 2.8 + Math.random() * 8.5;
+    arena.sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2.6, life: 1, color });
   }
 }
 
 function finishBattle(playerWon) {
   if (arena.done) return;
   arena.done = true;
-  arena.banner = playerWon ? 'نصر في الميدان!' : 'تراجع وهزيمة!';
-  arena.bannerTimer = 1.5;
+  arena.banner = playerWon ? 'نصر في الميدان!' : 'سقطت في الميدان!';
+  arena.bannerTimer = 1.6;
   const cityA = getCity(arena.fromId), cityB = getCity(arena.enemyId);
   const eL = LEADERS[arena.enemyLeader];
-  const aliveP = arena.pUnits.filter(u => u.hp > 0).length;
-  const aliveE = arena.eUnits.filter(u => u.hp > 0).length;
-  const remP = Math.max(1, Math.round((aliveP / arena.pUnits.length) * arena.pMax));
-  const remE = Math.max(1, Math.round((aliveE / arena.eUnits.length) * arena.eMax));
+  const aliveE = arena.enemies.filter(u => u.hp > 0).length;
+  const remP = Math.max(1, Math.round((arena.pHp / arena.pMaxHp) * arena.pMax));
+  const remE = Math.max(2, Math.round((aliveE / arena.enemies.length) * arena.eMax));
 
   if (!arena.defending) {
     if (playerWon) {
       cityA.troops = Math.max(1, cityA.troops - remP);
       cityB.owner = 'player'; cityB.leader = state.leader; cityB.troops = Math.max(3, remP);
-      addLog(`فتح ${cityB.name}!`); selectedId = cityB.id;
-    } else { cityA.troops = 1; cityB.troops = remE; addLog(`انكسر جيشك أمام ${cityB.name}.`); }
+      addLog(`فتح ${cityB.name} من منظور المقاتل!`); selectedId = cityB.id;
+    } else { cityA.troops = 1; cityB.troops = remE; addLog(`قوات ${eL.name} سحقت هجومك على ${cityB.name}.`); }
   } else {
-    if (playerWon) { cityA.troops = Math.max(2, remP); cityB.troops = 1; addLog(`صددت الهجوم عن ${cityA.name}!`); }
-    else { cityA.owner = 'enemy'; cityA.leader = eL.bloc==='west'?'caesar':'genghis'; cityA.troops = Math.max(3, remE); addLog(`سقطت ${cityA.name}.`); }
+    if (playerWon) { cityA.troops = Math.max(2, remP); cityB.troops = 2; addLog(`صددت غارة ${eL.name} عن ${cityA.name}!`); }
+    else { cityA.owner = 'enemy'; cityA.leader = eL.bloc==='west'?'caesar':'genghis'; cityA.troops = Math.max(4, remE); addLog(`سقطت ${cityA.name} في غارة ${eL.name}!`); }
   }
   setTimeout(() => {
     cancelAnimationFrame(animId); arena = null;
     document.getElementById('battleModal').classList.remove('show'); renderAll();
-  }, 1050);
+  }, 1150);
 }
 
-function stepAIUnits(units, foes, dt, isPlayerSide) {
-  for (const u of units) {
-    if (u.hp <= 0) continue;
-    const aliveFoes = foes.filter(f => f.hp > 0);
-    if (!aliveFoes.length) continue;
-    let target = aliveFoes[0], best = 999;
-    for (const f of aliveFoes) {
-      const d = Math.hypot(f.x - u.x, f.z - u.z);
-      if (d < best) { best = d; target = f; }
-    }
-    const desiredDist = arena.order === 'hold' && isPlayerSide ? 0.25 : 0.08;
-    if (best > desiredDist) {
-      const spd = (arena.order === 'flank' && isPlayerSide ? 0.24 : 0.16) * dt;
-      u.x += ((target.x - u.x) / (best || 1)) * spd;
-      u.z += ((target.z - u.z) / (best || 1)) * spd;
-    }
-    u.cd -= dt;
-    if (u.atkTimer > 0) u.atkTimer -= dt;
-    if (best < 0.12 && u.cd <= 0) {
-      u.cd = 0.9 + Math.random() * 0.5;
-      u.atkTimer = 0.24;
-      target.hp -= isPlayerSide ? 11 : 9;
-      const p = projectFront(target.x, target.z);
-      spawnSparks(p.x, p.y - 25, '#ffd166', 7);
-      if (Math.random() < 0.25) SFX.clash(false);
-    }
-  }
+function spawnEnemyRing() {
+  const r = Math.random();
+  if (r < 0.34) return { kind:'red', label:'أحمر (دقيق)', timer:0.85, max:0.85, dmg:34, radius:34, color:'#ef4444', parried:false };
+  if (r < 0.70) return { kind:'yellow', label:'أصفر (متوسط)', timer:1.05, max:1.05, dmg:24, radius:52, color:'#eab308', parried:false };
+  return { kind:'green', label:'أخضر (واسع)', timer:1.25, max:1.25, dmg:17, radius:72, color:'#22c55e', parried:false };
 }
 
 function stepArena(dt) {
   if (arena.hitstop > 0) { arena.hitstop -= dt; return; }
   if (arena.bannerTimer > 0) arena.bannerTimer -= dt;
   if (arena.pAtkTimer > 0) arena.pAtkTimer -= dt;
-  if (arena.pGuardTimer > 0) arena.pGuardTimer -= dt;
+  if (arena.pGuardWindow > 0) arena.pGuardWindow -= dt;
+  arena.walkPhase += dt * (arena.order === 'flank' ? 7.5 : 4.6);
 
-  stepAIUnits(arena.pUnits, arena.eUnits, dt, true);
-  stepAIUnits(arena.eUnits, arena.pUnits, dt, false);
-
-  // توليد دائرة هجوم العدو: حمراء صغيرة صعبة، صفراء متوسطة، خضراء كبيرة سهلة
-  if (!arena.eRing && Math.random() < dt * 0.85) {
-    const rPick = Math.random();
-    if (rPick < 0.35) arena.eRing = { kind:'red', label:'أحمر (دقيق)', timer:0.65, max:0.65, dmg:24, radius:38, color:'#ef4444' };
-    else if (rPick < 0.7) arena.eRing = { kind:'yellow', label:'أصفر (متوسط)', timer:0.95, max:0.95, dmg:15, radius:56, color:'#eab308' };
-    else arena.eRing = { kind:'green', label:'أخضر (سهل)', timer:1.25, max:1.25, dmg:10, radius:76, color:'#22c55e' };
-    SFX.swing();
-  }
-
-  if (arena.eRing) {
-    arena.eRing.timer -= dt;
-    if (arena.eRing.timer <= 0) {
-      const pLead = arena.pUnits[0];
-      const pos = projectFront(pLead.x, pLead.z);
-      if (arena.pGuardTimer > 0) {
-        arena.hitstop = 0.08; arena.shake = 0.85; SFX.clash(true);
-        spawnSparks(pos.x, pos.y - 25, '#7dd3fc', 30);
-        arena.eUnits.forEach(u => { if (u.hp > 0) u.hp -= 16; });
-        document.getElementById('battleLog').textContent = `صدّت الدائرة (${arena.eRing.label}) وردّ جيشك!`;
-      } else {
-        pLead.hp -= arena.eRing.dmg;
-        arena.hitstop = 0.06; arena.shake = 1.0; SFX.hit();
-        spawnSparks(pos.x, pos.y - 25, arena.eRing.color, 20);
-        document.getElementById('battleLog').textContent = `أصابتك دائرة ${arena.eRing.label} بـ ${arena.eRing.dmg} ضرر!`;
-      }
-      arena.eRing = null;
+  // حركة وتقاتل صفوف الأعداء الأقوى
+  for (const e of arena.enemies) {
+    if (e.hp <= 0) continue;
+    const speed = arena.order === 'hold' ? 0.03 : 0.09;
+    e.z = Math.min(0.84, e.z + speed * dt);
+    if (e.atkTimer > 0) e.atkTimer -= dt;
+    e.cd -= dt;
+    if (e.z > 0.62 && e.cd <= 0) {
+      e.cd = 1.15 + Math.random() * 0.75;
+      e.atkTimer = 0.28;
+      arena.pHp = Math.max(0, arena.pHp - (e.isChampion ? 12 : 7));
+      if (Math.random() < 0.35) SFX.hit();
     }
   }
 
-  const pAlive = arena.pUnits.filter(u => u.hp > 0).length;
-  const eAlive = arena.eUnits.filter(u => u.hp > 0).length;
-  if (!arena.done && (eAlive === 0 || pAlive === 0)) finishBattle(eAlive === 0);
+  // دائرة الصد الفورية (~1 ثانية)
+  if (!arena.ring) {
+    arena.nextRingIn -= dt;
+    if (arena.nextRingIn <= 0) {
+      arena.ring = spawnEnemyRing();
+      arena.nextRingIn = 1.45 + Math.random() * 0.8;
+      SFX.swing();
+    }
+  } else {
+    arena.ring.timer -= dt;
+    if (arena.ring.timer <= 0) {
+      if (!arena.ring.parried) {
+        arena.pHp = Math.max(0, arena.pHp - arena.ring.dmg);
+        arena.hitstop = 0.06; arena.shake = 1.15; SFX.hit();
+        spawnSparks(bCanvas.width / 2, bCanvas.height * 0.48, arena.ring.color, 26);
+        document.getElementById('battleLog').textContent = `فاتك صدّ الدائرة (${arena.ring.label}) — ضرر ${arena.ring.dmg}!`;
+      }
+      arena.ring = null;
+    }
+  }
+
+  const aliveE = arena.enemies.filter(u => u.hp > 0).length;
+  if (!arena.done && (aliveE === 0 || arena.pHp <= 0)) finishBattle(aliveE === 0);
 }
 
-function drawUnitPOV(u, color) {
-  const p = projectFront(u.x, u.z);
-  const s = p.scale;
-  bCtx.save(); bCtx.translate(p.x, p.y);
-  bCtx.fillStyle = 'rgba(0,0,0,.42)';
-  bCtx.beginPath(); bCtx.ellipse(0, 5*s, (u.isLeader?26:16)*s, 7*s, 0, 0, Math.PI*2); bCtx.fill();
-  bCtx.fillStyle = color;
-  bCtx.fillRect((-10*s), (-36*s), 20*s, 38*s);
+function drawEnemy1P(e) {
+  const cx = bCanvas.width / 2;
+  const horizon = 138;
+  const t = (e.z - 0.30) / 0.56;
+  const scale = 0.55 + t * 1.15;
+  const x = cx + e.x * bCanvas.width * (0.45 + t * 0.65);
+  const y = horizon + t * (bCanvas.height - horizon - 55) + Math.sin(arena.walkPhase + e.bob) * 5 * scale;
+
+  bCtx.save(); bCtx.translate(x, y);
+  bCtx.fillStyle = 'rgba(0,0,0,.45)';
+  bCtx.beginPath(); bCtx.ellipse(0, 14*scale, 28*scale, 8*scale, 0, 0, Math.PI*2); bCtx.fill();
+  bCtx.fillStyle = e.isChampion ? '#7f1d1d' : '#991b1b';
+  bCtx.fillRect(-18*scale, -62*scale, 36*scale, 70*scale);
+  bCtx.fillStyle = '#334155';
+  bCtx.fillRect(-13*scale, -54*scale, 26*scale, 38*scale);
   bCtx.fillStyle = '#d4af37';
-  bCtx.beginPath(); bCtx.arc(0, (-46*s), (u.isLeader?11:7.5)*s, 0, Math.PI*2); bCtx.fill();
-  const dir = u.side === 'p' ? -1 : 1;
-  const ang = u.atkTimer > 0 ? dir * 1.15 : dir * -0.4;
-  bCtx.save(); bCtx.translate(dir*12*s, -22*s); bCtx.rotate(ang);
-  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -2.5*s, (u.isLeader?46:30)*s, 5*s);
+  bCtx.beginPath(); bCtx.arc(0, -76*scale, 15*scale, 0, Math.PI*2); bCtx.fill();
+
+  const sw = e.atkTimer > 0 ? 0.95 : -0.35;
+  bCtx.save(); bCtx.translate(22*scale, -42*scale); bCtx.rotate(sw);
+  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -4*scale, 64*scale, 8*scale);
   bCtx.restore();
-  if (u.side === 'p' && arena.pGuardTimer > 0 && u.isLeader) {
-    bCtx.strokeStyle = '#7dd3fc'; bCtx.lineWidth = 4;
-    bCtx.beginPath(); bCtx.arc(0, -24*s, 34*s, 0, Math.PI*2); bCtx.stroke();
-  }
+  bCtx.restore();
+}
+
+function drawFirstPersonWeapon() {
+  const w = bCanvas.width, h = bCanvas.height;
+  const bobX = Math.cos(arena.walkPhase * 0.5) * 14;
+  const bobY = Math.abs(Math.sin(arena.walkPhase)) * 10;
+  const pL = LEADERS[state.leader];
+
+  // درع يسار الشاشة (أو يرتفع للمنتصف عند الصد)
+  const guarding = arena.pGuardWindow > 0;
+  const sx = guarding ? w * 0.42 : w * 0.22 + bobX * 0.5;
+  const sy = guarding ? h * 0.62 : h * 0.78 + bobY;
+  bCtx.save(); bCtx.translate(sx, sy);
+  bCtx.fillStyle = guarding ? 'rgba(56,189,248,.42)' : 'rgba(20,35,48,.78)';
+  bCtx.strokeStyle = guarding ? '#7dd3fc' : '#d4af37';
+  bCtx.lineWidth = 5;
+  bCtx.beginPath(); bCtx.arc(0, 0, 92, Math.PI * 0.75, Math.PI * 2.15); bCtx.closePath();
+  bCtx.fill(); bCtx.stroke();
+  bCtx.restore();
+
+  // سيف يمين الشاشة (منظور المقاتل)
+  const atk = arena.pAtkTimer > 0;
+  const slashAngle = atk ? (arena.pAtkKind === 'over' ? -0.95 : arena.pAtkKind === 'side' ? -1.45 : -1.2) : -0.22;
+  const kx = w * 0.74 - bobX * 0.6;
+  const ky = h * 0.84 + bobY;
+  bCtx.save(); bCtx.translate(kx, ky); bCtx.rotate(slashAngle);
+  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(-10, -240, 20, 220);
+  bCtx.fillStyle = pL.color; bCtx.fillRect(-38, -28, 76, 16);
+  bCtx.fillStyle = '#d4af37'; bCtx.fillRect(-11, 14, 22, 54);
   bCtx.restore();
 }
 
@@ -667,53 +683,54 @@ function loopBattle(ts) {
   const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
   stepArena(dt);
 
-  const sx = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*12 : 0;
-  const sy = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*9 : 0;
+  const sx = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*15 : 0;
+  const sy = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*11 : 0;
   bCtx.save(); bCtx.translate(sx, sy);
 
-  const sky = bCtx.createLinearGradient(0, 0, 0, 136);
-  sky.addColorStop(0, '#091420'); sky.addColorStop(1, '#3b281c');
-  bCtx.fillStyle = sky; bCtx.fillRect(-20,-20,bCanvas.width+40,156);
-  const ground = bCtx.createLinearGradient(0, 128, 0, bCanvas.height);
-  ground.addColorStop(0, '#1a2c20'); ground.addColorStop(1, '#2c442b');
-  bCtx.fillStyle = ground; bCtx.fillRect(-20,128,bCanvas.width+40,bCanvas.height-108);
+  // سماء وأفق ساحة القتال من منظور الشخص الأول
+  const sky = bCtx.createLinearGradient(0, 0, 0, 148);
+  sky.addColorStop(0, '#07111a'); sky.addColorStop(1, '#3b2518');
+  bCtx.fillStyle = sky; bCtx.fillRect(-30,-30,bCanvas.width+60,180);
+  const ground = bCtx.createLinearGradient(0, 140, 0, bCanvas.height);
+  ground.addColorStop(0, '#17271d'); ground.addColorStop(1, '#2a3f28');
+  bCtx.fillStyle = ground; bCtx.fillRect(-30,140,bCanvas.width+60,bCanvas.height-110);
 
-  const pL = LEADERS[state.leader], eL = LEADERS[arena.enemyLeader];
-  const all = [
-    ...arena.eUnits.filter(u=>u.hp>0).map(u=>({u,c:u.isLeader?'#991b1b':'#c53939'})),
-    ...arena.pUnits.filter(u=>u.hp>0).map(u=>({u,c:pL.color}))
-  ].sort((a,b)=>a.u.z - b.u.z);
-  all.forEach(item => drawUnitPOV(item.u, item.c));
+  // أعداء مرتبون بالعمق
+  arena.enemies.filter(e => e.hp > 0).sort((a,b) => a.z - b.z).forEach(drawEnemy1P);
 
-  if (arena.eRing) {
-    const pLead = arena.pUnits[0];
-    const pos = projectFront(pLead.x, pLead.z);
-    const ratio = Math.max(0.25, arena.eRing.timer / arena.eRing.max);
-    const rad = arena.eRing.radius * ratio * pos.scale;
+  // دائرة الصد الفورية في منتصف منظور المقاتل
+  if (arena.ring) {
+    const cx = bCanvas.width / 2, cy = bCanvas.height * 0.44;
+    const ratio = Math.max(0.25, arena.ring.timer / arena.ring.max);
+    const rad = arena.ring.radius * (0.75 + ratio * 0.75);
     bCtx.save();
-    bCtx.beginPath(); bCtx.ellipse(pos.x, pos.y - 10, rad, rad * 0.65, 0, 0, Math.PI * 2);
-    bCtx.fillStyle = arena.eRing.color + '28'; bCtx.fill();
-    bCtx.strokeStyle = arena.eRing.color; bCtx.lineWidth = 4; bCtx.stroke();
-    bCtx.fillStyle = '#fff'; bCtx.font = 'bold 14px Tahoma'; bCtx.textAlign = 'center';
-    bCtx.fillText(arena.eRing.label, pos.x, pos.y - rad * 0.72 - 8);
+    bCtx.beginPath(); bCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+    bCtx.fillStyle = arena.ring.color + '26'; bCtx.fill();
+    bCtx.lineWidth = 6; bCtx.strokeStyle = arena.ring.color; bCtx.stroke();
+    bCtx.fillStyle = '#fff'; bCtx.font = 'bold 17px Tahoma'; bCtx.textAlign = 'center';
+    bCtx.fillText(`صد الآن! ${arena.ring.label}`, cx, cy - rad - 12);
     bCtx.restore();
   }
 
-  arena.sparks.forEach(sp => { sp.x+=sp.vx; sp.y+=sp.vy; sp.vy+=0.24; sp.life-=0.045; bCtx.fillStyle=sp.color; bCtx.globalAlpha=Math.max(0,sp.life); bCtx.fillRect(sp.x,sp.y,5,5); });
+  drawFirstPersonWeapon();
+
+  arena.sparks.forEach(sp => { sp.x+=sp.vx; sp.y+=sp.vy; sp.vy+=0.25; sp.life-=0.045; bCtx.fillStyle=sp.color; bCtx.globalAlpha=Math.max(0,sp.life); bCtx.fillRect(sp.x,sp.y,6,6); });
   bCtx.globalAlpha = 1; arena.sparks = arena.sparks.filter(sp => sp.life > 0);
 
-  const pHpSum = Math.max(0, Math.round(arena.pUnits.reduce((s,u)=>s+Math.max(0,u.hp),0) / 10));
-  const eHpSum = Math.max(0, Math.round(arena.eUnits.reduce((s,u)=>s+Math.max(0,u.hp),0) / 10));
-  bCtx.fillStyle = '#fff'; bCtx.font = 'bold 15px Tahoma'; bCtx.textAlign = 'left';
-  bCtx.fillText(`${eL.name}: ${eHpSum}`, 24, 28);
+  // شريط صحتك وعداد الأعداء
+  const aliveE = arena.enemies.filter(e => e.hp > 0).length;
+  bCtx.fillStyle = 'rgba(0,0,0,.65)'; bCtx.fillRect(24, 18, 260, 18);
+  bCtx.fillStyle = '#22c55e'; bCtx.fillRect(24, 18, 260 * (arena.pHp / arena.pMaxHp), 18);
+  bCtx.fillStyle = '#fff'; bCtx.font = 'bold 14px Tahoma'; bCtx.textAlign = 'left';
+  bCtx.fillText(`صحتك: ${arena.pHp}/${arena.pMaxHp}`, 32, 32);
   bCtx.textAlign = 'right';
-  bCtx.fillText(`${pL.name}: ${pHpSum}`, 956, 28);
+  bCtx.fillText(`الأعداء المتبقون: ${aliveE}`, bCanvas.width - 24, 32);
 
   if (arena.bannerTimer > 0) {
-    bCtx.fillStyle = 'rgba(0,0,0,.7)'; bCtx.fillRect(330, 175, 320, 56);
-    bCtx.strokeStyle = '#d4af37'; bCtx.strokeRect(330, 175, 320, 56);
-    bCtx.fillStyle = '#f8dc75'; bCtx.font = 'bold 26px Tahoma'; bCtx.textAlign = 'center';
-    bCtx.fillText(arena.banner, 490, 212);
+    bCtx.fillStyle = 'rgba(0,0,0,.72)'; bCtx.fillRect(bCanvas.width/2 - 170, 190, 340, 60);
+    bCtx.strokeStyle = '#d4af37'; bCtx.strokeRect(bCanvas.width/2 - 170, 190, 340, 60);
+    bCtx.fillStyle = '#f8dc75'; bCtx.font = 'bold 28px Tahoma'; bCtx.textAlign = 'center';
+    bCtx.fillText(arena.banner, bCanvas.width/2, 229);
   }
   arena.shake = Math.max(0, arena.shake - 0.08);
   bCtx.restore();
@@ -723,19 +740,37 @@ function loopBattle(ts) {
 function doAttack(kind) {
   if (!arena || arena.done) return;
   arena.pAtkTimer = 0.28; arena.pAtkKind = kind; SFX.swing();
-  const bonus = kind === 'over' ? 8 : kind === 'side' ? 6 : 5;
-  arena.eUnits.forEach(u => { if (u.hp > 0) u.hp -= bonus; });
-  const front = arena.eUnits.find(u => u.hp > 0);
-  if (front) { const p = projectFront(front.x, front.z); spawnSparks(p.x, p.y - 24, '#ffd166', 18); }
-  SFX.clash(false);
+  const target = arena.enemies.find(e => e.hp > 0);
+  if (target) {
+    const dmg = kind === 'over' ? 42 : kind === 'side' ? 34 : 28;
+    target.hp -= dmg;
+    arena.shake = 0.55;
+    spawnSparks(bCanvas.width / 2, bCanvas.height * 0.45, '#ffd166', 18);
+    SFX.clash(false);
+    document.getElementById('battleLog').textContent = `ضربة (${kind === 'over' ? 'علوية' : kind === 'side' ? 'جانبية' : 'أفقية'}) أوقعت ${dmg} على العدو.`;
+  }
 }
+
 document.getElementById('btnHoriz').onclick = () => doAttack('horiz');
 document.getElementById('btnSide').onclick = () => doAttack('side');
 document.getElementById('btnOver').onclick = () => doAttack('over');
 document.getElementById('btnGuard').onclick = () => {
   if (!arena || arena.done) return;
-  arena.pGuardTimer = 0.55; SFX.clash(true);
+  arena.pGuardWindow = 0.65;
+  if (arena.ring && !arena.ring.parried) {
+    arena.ring.parried = true;
+    arena.hitstop = 0.09; arena.shake = 0.9;
+    SFX.clash(true);
+    spawnSparks(bCanvas.width / 2, bCanvas.height * 0.44, '#7dd3fc', 36);
+    arena.enemies.forEach(e => { if (e.hp > 0) { e.hp -= 24; e.z = Math.max(0.32, e.z - 0.14); } });
+    document.getElementById('battleLog').textContent = `صد مثالي لدائرة ${arena.ring.label}! ارتد الأعداء وتلقوا ضرراً.`;
+    arena.ring = null;
+  } else {
+    SFX.swing();
+    document.getElementById('battleLog').textContent = 'رفعت الدرع — انتظر ظهور الدائرة لتفادي الضربة.';
+  }
 };
+
 document.querySelectorAll('.orderBtn').forEach(b => {
   b.onclick = () => {
     if (!arena) return;
@@ -769,12 +804,18 @@ document.getElementById('retreatBtn').onclick = () => {
   document.getElementById('battleModal').classList.remove('show'); renderAll();
 };
 
-function runEnemyAI() {
-  state.cities.filter(c => c.owner === 'player' && neighbors(c.id).some(id => getCity(id).owner === 'enemy' && getCity(id).troops > c.troops)).forEach(c => dispatchReinforcements(c, 'friendly'));
-  const attackers = state.cities.filter(c => c.owner === 'enemy' && c.troops >= 14);
+function runLiveRaidAI() {
+  if (arena || !state) return;
+  const attackers = state.cities.filter(c => c.owner === 'enemy' && c.troops >= 16);
   for (const atk of attackers) {
     const targetId = neighbors(atk.id).find(id => getCity(id).owner === 'player');
-    if (targetId) { addLog(`هجوم AI على ${getCity(targetId).name} من ${atk.name}!`); startBattle(targetId, atk.id, true); return; }
+    if (targetId) {
+      const def = getCity(targetId);
+      dispatchReinforcements(atk, 'enemy');
+      addLog(`غارة حية: ${LEADERS[atk.leader].name} يهاجم ${def.name} من ${atk.name}!`);
+      startBattle(targetId, atk.id, true);
+      return;
+    }
   }
 }
 
@@ -785,12 +826,22 @@ document.getElementById('endTurnBtn').onclick = () => {
   state.gold += income;
   mine.forEach(c=>c.troops+=2);
   state.cities.filter(c=>c.owner==='ally').forEach(c=>c.troops+=3);
-  state.cities.filter(c=>c.owner==='enemy').forEach(c=>c.troops+=3);
+  state.cities.filter(c=>c.owner==='enemy').forEach(c=>c.troops+=4);
   addLog(`الدور ${state.turn}: +${income} ذهب وتعزيزات.`);
-  renderAll(); runEnemyAI();
+  renderAll();
+  runLiveRaidAI();
 };
 document.getElementById('resetBtn').onclick = resetGame;
 window.addEventListener('resize', () => { resize(); drawMap(); });
+
+// غارات ذكاء اصطناعي مستقلة عن إنهاء الدور
+setInterval(() => {
+  if (!state || arena) return;
+  state.cities.filter(c => c.owner === 'enemy').forEach(c => c.troops += 1);
+  if (Math.random() < 0.42) runLiveRaidAI();
+  renderAll();
+}, 14000);
+
 resize(); resetGame();
 </script>
 </body>
