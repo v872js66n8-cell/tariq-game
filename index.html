@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -6,210 +6,220 @@ DOCTYPE html>
   <title>فتح الأقاليم: طارق بن زياد — ملحمة القادة</title>
   <style>
     :root {
-      --bg: #070d12; --panel: #101a22; --panel2: #172531;
-      --gold: #d4af37; --text: #f5f1e6; --muted: #a6b7c4;
+      --bg: #070c11; --panel: #101922; --panel2: #172430;
+      --gold: #d9b24c; --text: #f6f2e9; --muted: #9eb0be;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body { margin:0; padding:0; width:100%; height:100dvh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Tahoma,sans-serif; overflow:hidden; }
+
+    #splash {
+      position:fixed; inset:0; z-index:100;
+      display:flex; align-items:center; justify-content:center; padding:18px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(217,178,76,.24), transparent 55%),
+        linear-gradient(180deg, #091118 0%, #05080c 100%);
+    }
+    #splash.hide { display:none; }
+    .splashCard {
+      width:min(580px, 100%);
+      background:rgba(16,25,34,.94);
+      border:1px solid rgba(217,178,76,.48);
+      border-radius:20px; padding:22px 18px;
+      box-shadow:0 24px 60px rgba(0,0,0,.7);
+      display:flex; flex-direction:column; gap:13px; text-align:center;
+    }
+    .eyebrow { font-size:12px; color:var(--gold); font-weight:800; }
+    .splashCard h1 { margin:0; font-size:25px; color:#fff; }
+    .splashCard p { margin:0; font-size:12.5px; color:var(--muted); line-height:1.6; }
+    .leaderPick { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px; text-align:right; }
+    .leaderBtn {
+      background:var(--panel2); border:1px solid rgba(255,255,255,.12);
+      border-radius:12px; padding:9px 10px; color:var(--text); cursor:pointer; font-size:12px;
+    }
+    .leaderBtn.active { border-color:var(--gold); background:rgba(217,178,76,.2); color:#fff; }
+    .playBtn {
+      background:linear-gradient(135deg, #e5c363, #b98d28);
+      color:#111; border:none; border-radius:14px; padding:12px 18px;
+      font-size:16px; font-weight:900; cursor:pointer;
+    }
+
     #app { display:flex; flex-direction:column; width:100%; height:100dvh; }
     header {
       display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:nowrap; overflow-x:auto;
-      padding:6px 10px; background:var(--panel); border-bottom:1px solid rgba(255,255,255,.12); font-size:12px; flex-shrink:0;
+      padding:6px 10px; background:var(--panel); border-bottom:1px solid rgba(255,255,255,.1); font-size:12px; flex-shrink:0;
     }
     .pills { display:flex; gap:5px; align-items:center; flex-shrink:0; }
-    .pill { background:var(--panel2); padding:4px 8px; border-radius:999px; border:1px solid rgba(212,175,55,.28); white-space:nowrap; }
-    button { background:var(--panel2); color:var(--text); border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .pill { background:var(--panel2); padding:4px 8px; border-radius:999px; border:1px solid rgba(217,178,76,.28); white-space:nowrap; }
+    button { background:var(--panel2); color:var(--text); border:1px solid rgba(255,255,255,.18); border-radius:8px; padding:5px 9px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
     button.gold { background:var(--gold); color:#111; border-color:var(--gold); }
-    button.danger { background:#8f2222; border-color:#e05656; }
-    button.ok { background:#1e7343; border-color:#49cf82; }
-    button:disabled { opacity:.42; cursor:not-allowed; }
-    select { background:var(--panel2); color:var(--text); border:1px solid rgba(212,175,55,.45); border-radius:8px; padding:5px 7px; font-size:12px; max-width:170px; }
+    button.danger { background:#8b2323; border-color:#dc5c5c; }
+    button.ok { background:#1d6f42; border-color:#49cf82; }
+    button:disabled { opacity:.4; cursor:not-allowed; }
 
     #main { display:flex; flex:1; min-height:0; width:100%; }
-    #side { width:262px; flex-shrink:0; background:var(--panel); border-left:1px solid rgba(255,255,255,.1); padding:8px; display:flex; flex-direction:column; gap:7px; overflow-y:auto; }
-    .card { background:var(--panel2); border-radius:10px; padding:8px; border:1px solid rgba(255,255,255,.08); }
+    #side { width:268px; flex-shrink:0; background:var(--panel); border-left:1px solid rgba(255,255,255,.09); padding:8px; display:flex; flex-direction:column; gap:7px; overflow-y:auto; }
+    .card { background:var(--panel2); border-radius:10px; padding:8px; border:1px solid rgba(255,255,255,.07); }
     .card h3 { margin:0 0 5px; font-size:13px; color:var(--gold); }
-    .row { display:flex; justify-content:space-between; font-size:11.5px; margin:2.5px 0; color:var(--muted); }
+    .row { display:flex; justify-content:space-between; font-size:11.5px; margin:2px 0; color:var(--muted); }
     .row strong { color:var(--text); }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:6px; }
     .full { grid-column:1 / -1; }
-    .cityQuick { display:flex; gap:4px; flex-wrap:wrap; margin-top:5px; }
+    .cityQuick { display:flex; gap:4px; flex-wrap:wrap; margin-top:6px; }
     .cityQuick button { padding:4px 7px; font-size:11px; }
-    .cityQuick button.active { border-color:var(--gold); background:rgba(212,175,55,.25); color:#fff; }
+    .cityQuick button.active { border-color:var(--gold); background:rgba(217,178,76,.25); color:#fff; }
 
     #mapWrap { position:relative; flex:1; min-width:0; height:100%; overflow:hidden; background:#091a26; touch-action:none; }
     canvas { width:100%; height:100%; display:block; }
     .mapHud { position:absolute; bottom:8px; left:8px; display:flex; gap:5px; z-index:4; }
-    .hint { position:absolute; bottom:8px; right:8px; background:rgba(16,26,34,.92); padding:5px 9px; border-radius:8px; font-size:10.5px; border:1px solid rgba(255,255,255,.14); }
+    .hint { position:absolute; bottom:8px; right:8px; background:rgba(16,25,34,.92); padding:5px 9px; border-radius:8px; font-size:10.5px; border:1px solid rgba(255,255,255,.14); }
 
-    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:40; padding:6px; }
+    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:50; padding:6px; }
     .backdrop.show { display:flex; }
-    .modal { width:min(1020px,100%); max-height:97dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(212,175,55,.5); border-radius:14px; padding:9px; display:flex; flex-direction:column; gap:7px; }
+    .modal { width:min(1040px,100%); max-height:96dvh; overflow-y:auto; background:var(--panel); border:1px solid rgba(217,178,76,.48); border-radius:14px; padding:8px; display:flex; flex-direction:column; gap:6px; }
 
-    .arenaStage { position:relative; width:100%; height:min(70dvh,510px); border-radius:12px; overflow:hidden; border:1px solid rgba(212,175,55,.25); background:#0d1419; }
-    #battleCanvas { width:100%; height:100%; display:block; touch-action:none; }
+    .arenaStage { position:relative; width:100%; height:min(74dvh,540px); border-radius:12px; overflow:hidden; border:1px solid rgba(217,178,76,.28); background:#0b1117; }
+    #battleCanvas { width:100%; height:100%; display:block; }
 
-    .orderBar { position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:auto; z-index:5; }
-    .orderBtn { background:rgba(13,22,30,.55); backdrop-filter:blur(4px); border:1px solid rgba(248,220,117,.45); color:#f8dc75; padding:5px 10px; font-size:11px; }
-    .orderBtn.active { background:rgba(212,175,55,.35); color:#fff; }
+    .orderBar { position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px; z-index:6; }
+    .orderBtn { background:rgba(12,20,28,.62); backdrop-filter:blur(4px); border:1px solid rgba(217,178,76,.48); color:#f8dc75; padding:4px 9px; font-size:11px; }
+    .orderBtn.active { background:rgba(217,178,76,.35); color:#fff; }
 
-    .hudPad {
-      position:absolute; inset:0; pointer-events:none;
-      display:flex; align-items:flex-end; justify-content:center; padding:14px;
+    .padLeft { position:absolute; left:12px; bottom:12px; z-index:6; }
+    .padRight { position:absolute; right:12px; bottom:12px; z-index:6; display:flex; gap:6px; }
+    .miniBtn {
+      width:52px; height:52px; border-radius:14px; padding:0;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+      background:rgba(12,20,28,.55); backdrop-filter:blur(4px);
+      border:1px solid rgba(217,178,76,.55); color:#f8dc75; font-size:10px;
     }
-    .combatCluster { display:flex; gap:10px; pointer-events:auto; align-items:center; }
-    .glassBtn {
-      width:68px; height:68px; border-radius:20px; padding:0;
-      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-      background:rgba(13, 22, 30, 0.25);
-      backdrop-filter:blur(5px);
-      -webkit-backdrop-filter:blur(5px);
-      border:1px solid rgba(248, 220, 117, 0.5);
-      color:#f8dc75; font-size:10.5px; box-shadow:0 8px 20px rgba(0,0,0,.35);
-    }
-    .glassBtn svg { width:28px; height:28px; stroke:currentColor; fill:rgba(248,220,117,.14); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-    .glassBtn.sword { border-color:rgba(248,113,113,.75); color:#fecaca; }
-    .glassBtn.sword svg { fill:rgba(239,68,68,.22); }
-    .glassBtn.shield { border-color:rgba(125,211,252,.85); color:#bae6fd; }
-    .glassBtn.shield svg { fill:rgba(56,189,248,.24); }
-    .glassBtn:active, .glassBtn.active { transform:scale(.93); background:rgba(212,175,55,.38); }
+    .miniBtn.guard { border-color:#38bdf8; color:#bae6fd; background:rgba(14,42,64,.62); }
+    .miniBtn.atk { border-color:#f87171; color:#fecaca; background:rgba(64,18,22,.62); }
+    .miniBtn:active { transform:scale(.92); }
 
-    .log { background:var(--panel2); border-radius:8px; padding:7px 9px; font-size:12px; color:var(--text); min-height:36px; border-right:3px solid var(--gold); }
+    .log { background:var(--panel2); border-radius:8px; padding:6px 10px; font-size:12px; border-right:3px solid var(--gold); }
     .targets { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; max-height:170px; overflow-y:auto; }
-    .targets button.active { border-color:var(--gold); background:rgba(212,175,55,.24); }
+    .targets button.active { border-color:var(--gold); background:rgba(217,178,76,.24); }
 
-    @media (max-width: 700px) and (orientation: portrait) {
+    @media (max-width:720px) {
       #main { flex-direction:column; }
-      #side { width:100%; max-height:34dvh; border-left:none; border-top:1px solid rgba(255,255,255,.12); }
+      #side { width:100%; max-height:32dvh; border-left:none; border-top:1px solid rgba(255,255,255,.1); }
       .grid2 { grid-template-columns:repeat(4,1fr); }
       .grid2 .full { grid-column:span 2; }
-      .glassBtn { width:58px; height:58px; border-radius:16px; }
+      .miniBtn { width:46px; height:46px; border-radius:12px; }
     }
   </style>
 </head>
 <body>
-<div id="app">
-  <header>
-    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-      <strong>طارق بن زياد</strong>
-      <select id="leaderSelect" title="اختر قائدك">
-        <option value="tariq">طارق بن زياد (التفاف +3)</option>
-        <option value="napoleon">نابليون (هجوم كاسح +3)</option>
-        <option value="genghis">جنكيز خان (سرعة وخيالة +4)</option>
-        <option value="caesar">يوليوس قيصر (صد وتماسك +3)</option>
-        <option value="ayyubid">الأيوبيون (توازن وحصار +3)</option>
-      </select>
-      <button id="soundBtn">🔊 صوت</button>
+  <div id="splash">
+    <div class="splashCard">
+      <div class="eyebrow">إصدار الميدان الكامل</div>
+      <h1>فتح الأقاليم: طارق بن زياد</h1>
+      <p>غارات حية في أي وقت، دعم بالذكاء الاصطناعي، نقل جنود، وأوامر صفوف. الصد: أحمر 0.25ث، أصفر 0.5ث، أخضر 1.0ث.</p>
+      <div class="leaderPick" id="splashLeaders"></div>
+      <button class="playBtn" id="playBtn">ابدأ اللعب</button>
     </div>
-    <div class="pills">
-      <span class="pill">ذهب: <strong id="goldEl">180</strong></span>
-      <span class="pill">أقاليم: <strong id="ownedEl">2/12</strong></span>
-      <span class="pill">حلفاء: <strong id="allyEl">1</strong></span>
-      <span class="pill">دور: <strong id="turnEl">1</strong></span>
-      <button class="gold" id="endTurnBtn">إنهاء الدور</button>
-      <button id="resetBtn">إعادة</button>
-    </div>
-  </header>
+  </div>
 
-  <div id="main">
-    <aside id="side">
-      <div class="card">
-        <h3 id="cName">طنجة</h3>
-        <div class="row"><span>القائد</span><strong id="cOwner">لك</strong></div>
-        <div class="row"><span>الجنود</span><strong id="cTroops">22</strong></div>
-        <div class="row"><span>الدخل</span><strong id="cIncome">+25</strong></div>
-        <div class="row"><span>التحصين</span><strong id="cFort">متوسط</strong></div>
-        <div class="grid2">
-          <button class="gold" id="recruitBtn">تجنيد (+7/25)</button>
-          <button id="fortBtn">تحصين (35)</button>
-          <button class="danger full" id="attackBtn">اشتباك مجاور</button>
-          <button class="ok full" id="moveBtn">نقل جنود</button>
+  <div id="app">
+    <header>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <strong id="hdrLeader">طارق بن زياد</strong>
+        <button id="soundBtn">🔊 صوت</button>
+      </div>
+      <div class="pills">
+        <span class="pill">ذهب: <strong id="goldEl">180</strong></span>
+        <span class="pill">أقاليم: <strong id="ownedEl">2/12</strong></span>
+        <span class="pill">حلفاء: <strong id="allyEl">1</strong></span>
+        <span class="pill">دور: <strong id="turnEl">1</strong></span>
+        <button id="menuBtn">الواجهة</button>
+        <button class="gold" id="endTurnBtn">إنهاء الدور</button>
+        <button id="resetBtn">إعادة</button>
+      </div>
+    </header>
+
+    <div id="main">
+      <aside id="side">
+        <div class="card">
+          <h3 id="cName">طنجة</h3>
+          <div class="row"><span>القائد</span><strong id="cOwner">لك</strong></div>
+          <div class="row"><span>الجنود</span><strong id="cTroops">22</strong></div>
+          <div class="row"><span>الدخل</span><strong id="cIncome">+25</strong></div>
+          <div class="row"><span>التحصين</span><strong id="cFort">متوسط</strong></div>
+          <div class="grid2">
+            <button class="gold" id="recruitBtn">تجنيد (+7/25)</button>
+            <button id="fortBtn">تحصين (35)</button>
+            <button class="danger full" id="attackBtn">اشتباك مجاور</button>
+            <button class="ok full" id="moveBtn">نقل جنود</button>
+          </div>
+          <div class="cityQuick" id="myCitiesBar"></div>
         </div>
-        <div class="cityQuick" id="myCitiesBar"></div>
-      </div>
-      <div class="card">
-        <h3>السجل (غارات حية)</h3>
-        <div id="feed" style="font-size:11px;color:var(--muted);max-height:135px;overflow-y:auto;"></div>
-      </div>
-    </aside>
+        <div class="card">
+          <h3>السجل (غارات حية)</h3>
+          <div id="feed" style="font-size:11px;color:var(--muted);max-height:135px;overflow-y:auto;"></div>
+        </div>
+      </aside>
 
-    <div id="mapWrap">
-      <canvas id="mapCanvas"></canvas>
-      <div class="mapHud">
-        <button id="zoomIn">+</button>
-        <button id="zoomOut">-</button>
-        <button id="zoomReset">توسيط</button>
+      <div id="mapWrap">
+        <canvas id="mapCanvas"></canvas>
+        <div class="mapHud">
+          <button id="zoomIn">+</button>
+          <button id="zoomOut">-</button>
+          <button id="zoomReset">توسيط</button>
+        </div>
+        <div class="hint">اسحب للتنقل • اضغط أي مدينة للتبديل</div>
       </div>
-      <div class="hint">غارات حية في أي وقت • اضغط أي مدينة للتبديل</div>
     </div>
   </div>
-</div>
 
-<div class="backdrop" id="moveModal">
-  <div class="modal" style="max-width:460px;">
-    <h3 style="margin:0;color:var(--gold)">نقل جنود من <span id="moveFrom"></span></h3>
-    <div class="targets" id="moveTargets"></div>
-    <div class="row"><span>العدد (يبقى 1):</span><strong id="moveNum">1</strong></div>
-    <input type="range" id="moveSlider" min="1" max="1" value="1" />
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button id="cancelMove">إلغاء</button>
-      <button class="gold" id="confirmMove">تأكيد</button>
-    </div>
-  </div>
-</div>
-
-<div class="backdrop" id="attackTargetModal">
-  <div class="modal" style="max-width:440px;">
-    <h3 style="margin:0;color:var(--gold)">اختر هدف الهجوم من <span id="atkFrom"></span></h3>
-    <div class="targets" id="atkTargets"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button id="cancelAtk">إلغاء</button>
-      <button class="danger" id="confirmAtk">دخول الميدان</button>
-    </div>
-  </div>
-</div>
-
-<div class="backdrop" id="battleModal">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;color:var(--gold)" id="battleTitle">منظور المقاتل (1P POV)</h3>
-      <button id="retreatBtn">انسحاب</button>
-    </div>
-
-    <div class="arenaStage">
-      <canvas id="battleCanvas" width="1020" height="510"></canvas>
-
-      <div class="orderBar">
-        <button class="orderBtn active" data-order="advance">أمر: تقدم</button>
-        <button class="orderBtn" data-order="hold">أمر: ثبات</button>
-        <button class="orderBtn" data-order="flank">أمر: التفاف</button>
+  <div class="backdrop" id="moveModal">
+    <div class="modal" style="max-width:460px;">
+      <h3 style="margin:0;color:var(--gold)">نقل جنود من <span id="moveFrom"></span></h3>
+      <div class="targets" id="moveTargets"></div>
+      <div class="row"><span>العدد (يبقى 1):</span><strong id="moveNum">1</strong></div>
+      <input type="range" id="moveSlider" min="1" max="1" value="1" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="cancelMove">إلغاء</button>
+        <button class="gold" id="confirmMove">تأكيد</button>
       </div>
+    </div>
+  </div>
 
-      <div class="hudPad">
-        <div class="combatCluster">
-          <button class="glassBtn sword" id="btnHoriz" title="هجوم أفقي">
-            <svg viewBox="0 0 24 24"><path d="M3 12h15m-3-4l4 4-4 4"/></svg>
-            <span>أفقي</span>
-          </button>
-          <button class="glassBtn sword" id="btnSide" title="هجوم جانبي">
-            <svg viewBox="0 0 24 24"><path d="M4 19L19 5m-8 0h8v8"/></svg>
-            <span>جانبي</span>
-          </button>
-          <button class="glassBtn sword" id="btnOver" title="هجوم علوي">
-            <svg viewBox="0 0 24 24"><path d="M12 3v15m-4-4l4 4 4-4"/></svg>
-            <span>علوي</span>
-          </button>
-          <button class="glassBtn shield" id="btnGuard" title="صد فوري">
-            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z"/></svg>
-            <span>صد</span>
-          </button>
+  <div class="backdrop" id="attackTargetModal">
+    <div class="modal" style="max-width:440px;">
+      <h3 style="margin:0;color:var(--gold)">اختر هدف الهجوم من <span id="atkFrom"></span></h3>
+      <div class="targets" id="atkTargets"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="cancelAtk">إلغاء</button>
+        <button class="danger" id="confirmAtk">دخول الميدان</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="battleModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="battleTitle" style="color:var(--gold)">ملحمة الميدان (1P POV)</strong>
+        <button id="retreatBtn">انسحاب</button>
+      </div>
+      <div class="arenaStage">
+        <canvas id="battleCanvas" width="1040" height="540"></canvas>
+        <div class="orderBar">
+          <button class="orderBtn active" data-order="advance">أمر: تقدم</button>
+          <button class="orderBtn" data-order="hold">أمر: ثبات</button>
+          <button class="orderBtn" data-order="flank">أمر: التفاف</button>
+        </div>
+        <div class="padLeft">
+          <button class="miniBtn guard" id="btnGuard">🛡<span>صد</span></button>
+        </div>
+        <div class="padRight">
+          <button class="miniBtn atk" id="btnHoriz">←<span>أفقي</span></button>
+          <button class="miniBtn atk" id="btnSide">↗<span>جانبي</span></button>
+          <button class="miniBtn atk" id="btnOver">↓<span>علوي</span></button>
         </div>
       </div>
+      <div class="log" id="battleLog">صفوفك تتقاتل مع العدو — صدّ الدائرة في المنتصف.</div>
     </div>
-
-    <div class="log" id="battleLog">أول ما تطلع الدائرة في المنتصف اضغط (صد) خلال ~1 ثانية!</div>
   </div>
-</div>
 
 <script>
 const SFX = (() => {
@@ -269,11 +279,11 @@ const SFX = (() => {
 })();
 
 const LEADERS = {
-  tariq: { name:'طارق بن زياد', color:'#2f9e62', strike:0, parry:0, flank:3, bloc:'south' },
-  napoleon: { name:'نابليون', color:'#3b82f6', strike:3, parry:0, flank:1, bloc:'west' },
-  genghis: { name:'جنكيز خان', color:'#eab308', strike:2, parry:0, flank:4, bloc:'east' },
-  caesar: { name:'يوليوس قيصر', color:'#a855f7', strike:1, parry:3, flank:0, bloc:'west' },
-  ayyubid: { name:'الأيوبيون', color:'#14b8a6', strike:2, parry:2, flank:2, bloc:'south' }
+  tariq: { name:'طارق بن زياد', color:'#2f9e62', emblem:'falcon', strike:0, parry:0, flank:3, bloc:'south' },
+  napoleon: { name:'نابليون', color:'#3b82f6', emblem:'eagle', strike:3, parry:0, flank:1, bloc:'west' },
+  genghis: { name:'جنكيز خان', color:'#eab308', emblem:'horse', strike:2, parry:0, flank:4, bloc:'east' },
+  caesar: { name:'يوليوس قيصر', color:'#a855f7', emblem:'eagle', strike:1, parry:3, flank:0, bloc:'west' },
+  ayyubid: { name:'الأيوبيون', color:'#14b8a6', emblem:'falcon', strike:2, parry:2, flank:2, bloc:'south' }
 };
 const WORLD = { w: 3000, h: 1800 };
 const CITIES_INIT = [
@@ -297,6 +307,7 @@ const LINKS = [
   ['granada','zaragoza'],['valencia','rome_outpost'],['zaragoza','steppe_camp']
 ];
 
+let selectedLeader = 'tariq';
 let state, selectedId = 'tangier';
 let cam = { x:0, y:0, scale:0.36 };
 let drag = { active:false, sx:0, sy:0, cx:0, cy:0, moved:false };
@@ -308,19 +319,43 @@ const ctx = canvas.getContext('2d');
 const bCanvas = document.getElementById('battleCanvas');
 const bCtx = bCanvas.getContext('2d');
 
-function iso(x, y) { return { x, y: y * 0.76 + 160 }; }
-function getCity(id) { return state.cities.find(c => c.id === id); }
-function neighbors(id) { return LINKS.flatMap(([a,b]) => a===id?[b]:b===id?[a]:[]); }
+const iso = (x, y) => ({ x, y: y * 0.76 + 160 });
+const getCity = id => state.cities.find(c => c.id === id);
+const neighbors = id => LINKS.flatMap(([a,b]) => a===id?[b]:b===id?[a]:[]);
+
 function addLog(m) {
   state.log.unshift(m);
   if (state.log.length > 40) state.log.pop();
   document.getElementById('feed').innerHTML = state.log.map(x => `<div style="margin-bottom:4px">• ${x}</div>`).join('');
 }
 
+function buildSplashLeaders() {
+  const wrap = document.getElementById('splashLeaders');
+  wrap.innerHTML = '';
+  Object.entries(LEADERS).forEach(([k, v]) => {
+    const b = document.createElement('button');
+    b.className = 'leaderBtn' + (k === selectedLeader ? ' active' : '');
+    b.textContent = v.name;
+    b.onclick = () => {
+      selectedLeader = k;
+      buildSplashLeaders();
+      if (state) {
+        state.leader = k;
+        state.cities.filter(c => c.owner === 'player').forEach(c => c.leader = k);
+        renderAll();
+      }
+    };
+    wrap.appendChild(b);
+  });
+}
+
 function resetGame() {
-  const leaderKey = document.getElementById('leaderSelect').value;
-  state = { leader: leaderKey, gold: 180, turn: 1, cities: JSON.parse(JSON.stringify(CITIES_INIT)), log: [`بدأت الحملة بقيادة ${LEADERS[leaderKey].name} — الغارات الحية مفعّلة.`] };
-  state.cities.filter(c => c.owner === 'player').forEach(c => c.leader = leaderKey);
+  state = {
+    leader: selectedLeader, gold: 180, turn: 1,
+    cities: JSON.parse(JSON.stringify(CITIES_INIT)),
+    log: [`بدأت الحملة بقيادة ${LEADERS[selectedLeader].name} — الغارات الحية مفعّلة.`]
+  };
+  state.cities.filter(c => c.owner === 'player').forEach(c => c.leader = selectedLeader);
   selectedId = 'tangier';
   centerCam(); renderAll();
 }
@@ -377,7 +412,7 @@ function drawMap() {
   drawLand([[650,350],[2300,200],[2850,600],[2820,1650],[1700,1420],[860,1150]]);
   drawLand([[250,1250],[1150,1260],[1100,1800],[250,1800]]);
 
-  ctx.strokeStyle = 'rgba(212,175,55,.45)'; ctx.setLineDash([14,12]); ctx.lineWidth = 5;
+  ctx.strokeStyle = 'rgba(217,178,76,.45)'; ctx.setLineDash([14,12]); ctx.lineWidth = 5;
   for (const [a,b] of LINKS) {
     const pa = iso(getCity(a).x, getCity(a).y), pb = iso(getCity(b).x, getCity(b).y);
     ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
@@ -386,7 +421,7 @@ function drawMap() {
 
   for (const c of state.cities) {
     const p = iso(c.x, c.y);
-    const col = c.owner === 'player' ? LEADERS[state.leader].color : c.owner === 'ally' ? '#14b8a6' : '#b93838';
+    const col = c.owner === 'player' ? LEADERS[selectedLeader].color : c.owner === 'ally' ? '#14b8a6' : '#b93838';
     if (c.id === selectedId) {
       ctx.beginPath(); ctx.ellipse(p.x, p.y+12, 118, 60, 0, 0, Math.PI*2);
       ctx.strokeStyle = '#f8dc75'; ctx.lineWidth = 9; ctx.stroke();
@@ -394,7 +429,7 @@ function drawMap() {
     ctx.fillStyle = '#151f26'; ctx.strokeStyle = col; ctx.lineWidth = 7;
     ctx.fillRect(p.x-72, p.y-38, 144, 62); ctx.strokeRect(p.x-72, p.y-38, 144, 62);
     ctx.fillStyle = col; ctx.fillRect(p.x-84, p.y-76, 26, 76); ctx.fillRect(p.x+58, p.y-76, 26, 76);
-    ctx.fillStyle = '#d4af37'; ctx.beginPath(); ctx.arc(p.x, p.y-46, 28, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#d9b24c'; ctx.beginPath(); ctx.arc(p.x, p.y-46, 28, Math.PI, 0); ctx.fill();
     const tag = c.owner === 'ally' ? 'حليف' : LEADERS[c.leader].name;
     ctx.fillStyle = '#fff'; ctx.font = 'bold 26px Tahoma'; ctx.textAlign = 'center';
     ctx.fillText(c.name, p.x, p.y + 4);
@@ -407,12 +442,13 @@ function drawMap() {
 function renderAll() {
   drawMap();
   const c = getCity(selectedId);
+  document.getElementById('hdrLeader').textContent = LEADERS[selectedLeader].name;
   document.getElementById('goldEl').textContent = state.gold;
   document.getElementById('ownedEl').textContent = `${state.cities.filter(x=>x.owner==='player').length}/${state.cities.length}`;
   document.getElementById('allyEl').textContent = state.cities.filter(x=>x.owner==='ally').length;
   document.getElementById('turnEl').textContent = state.turn;
   document.getElementById('cName').textContent = c.name;
-  document.getElementById('cOwner').textContent = c.owner==='player'?`لك (${LEADERS[state.leader].name})`:c.owner==='ally'?'حليف':LEADERS[c.leader].name;
+  document.getElementById('cOwner').textContent = c.owner==='player'?`لك (${LEADERS[selectedLeader].name})`:c.owner==='ally'?'حليف':LEADERS[c.leader].name;
   document.getElementById('cTroops').textContent = c.troops;
   document.getElementById('cIncome').textContent = `+${c.income}`;
   document.getElementById('cFort').textContent = c.fort >= 3 ? 'مرتفع' : 'متوسط';
@@ -459,7 +495,6 @@ document.getElementById('soundBtn').onclick = (e) => { e.target.textContent = SF
 document.getElementById('zoomIn').onclick = () => { cam.scale = Math.min(1.0, cam.scale * 1.2); clampCam(); drawMap(); };
 document.getElementById('zoomOut').onclick = () => { cam.scale = Math.max(0.2, cam.scale / 1.2); clampCam(); drawMap(); };
 document.getElementById('zoomReset').onclick = () => { centerCam(); drawMap(); };
-document.getElementById('leaderSelect').onchange = resetGame;
 document.getElementById('recruitBtn').onclick = () => { const c = getCity(selectedId); state.gold -= 25; c.troops += 7; addLog(`تجنيد 7 في ${c.name}.`); renderAll(); };
 document.getElementById('fortBtn').onclick = () => { const c = getCity(selectedId); state.gold -= 35; c.fort += 1; addLog(`تحصين ${c.name}.`); renderAll(); };
 
@@ -485,18 +520,25 @@ document.getElementById('confirmMove').onclick = () => {
   document.getElementById('moveModal').classList.remove('show'); renderAll();
 };
 
-// --- منظور المقاتل (1P POV) + صد فوري ~1 ثانية + أعداء أقوى ---
-function makeEnemyFighter(offsetX, depth, isChampion = false) {
-  return {
-    x: offsetX,
-    z: depth,
-    hp: isChampion ? 150 : 85,
-    maxHp: isChampion ? 150 : 85,
-    isChampion,
-    atkTimer: 0,
-    cd: 0.9 + Math.random() * 1.1,
-    bob: Math.random() * 6
-  };
+function drawEmblem(ctx2d, kind, r) {
+  ctx2d.save();
+  ctx2d.strokeStyle = '#f8dc75'; ctx2d.fillStyle = 'rgba(248,220,117,.22)'; ctx2d.lineWidth = Math.max(1.5, r * 0.14);
+  if (kind === 'falcon' || kind === 'eagle') {
+    ctx2d.beginPath();
+    ctx2d.moveTo(-r, -r*0.2); ctx2d.quadraticCurveTo(0, r*0.85, r, -r*0.2);
+    ctx2d.moveTo(-r*0.55, 0.1*r); ctx2d.lineTo(0, -r*0.55); ctx2d.lineTo(r*0.55, 0.1*r);
+    ctx2d.stroke();
+  } else {
+    ctx2d.beginPath();
+    ctx2d.ellipse(0, r*0.1, r*0.65, r*0.35, 0, 0, Math.PI*2);
+    ctx2d.moveTo(r*0.3, -r*0.05); ctx2d.lineTo(r*0.6, -r*0.65); ctx2d.lineTo(r*0.1, -r*0.4);
+    ctx2d.fill(); ctx2d.stroke();
+  }
+  ctx2d.restore();
+}
+
+function makeFighter(side, offsetX, depth, hp, isChampion = false) {
+  return { side, x: offsetX, z: depth, hp, maxHp: hp, isChampion, atkTimer: 0, cd: 0.9 + Math.random() * 1.1, bob: Math.random() * 6 };
 }
 
 function startBattle(fromId, enemyId, defending = false) {
@@ -508,27 +550,22 @@ function startBattle(fromId, enemyId, defending = false) {
 
   const pTroops = defending ? from.troops : Math.max(1, from.troops - 1);
   const eTroops = defending ? Math.max(1, enemy.troops - 1) : enemy.troops;
-  const enemies = [
-    makeEnemyFighter(0, 0.36, true),
-    makeEnemyFighter(-0.22, 0.48, false),
-    makeEnemyFighter(0.22, 0.48, false),
-    makeEnemyFighter(-0.11, 0.62, false),
-    makeEnemyFighter(0.11, 0.62, false)
-  ];
+  const pVis = Math.min(9, Math.max(3, Math.ceil(pTroops / 3)));
+  const eVis = Math.min(9, Math.max(3, Math.ceil(eTroops / 3)));
+  const allies = [], enemies = [];
+  for (let i = 0; i < pVis; i++) allies.push(makeFighter('p', ((i%5)-2)*0.17, 0.72 + Math.floor(i/5)*0.12, 110, i===0));
+  for (let i = 0; i < eVis; i++) enemies.push(makeFighter('e', ((i%5)-2)*0.17, 0.36 + Math.floor(i/5)*0.11, 115, i===0));
 
   arena = {
     fromId: from.id, enemyId: enemy.id, enemyLeader: enemy.leader, defending,
     pTroops, eTroops, pMax: pTroops, eMax: eTroops,
-    pHp: 120, pMaxHp: 120,
-    order: 'advance', enemies,
+    pHp: 140, pMaxHp: 140, order: 'advance', allies, enemies,
     pAtkTimer: 0, pAtkKind: 'horiz', pGuardWindow: 0,
-    ring: null, // { kind, label, timer, max, dmg, radius, color, parried }
-    nextRingIn: 1.3,
-    walkPhase: 0, hitstop: 0, shake: 0, sparks: [],
-    banner: 'منظور القتال!', bannerTimer: 1.1, done: false
+    ring: null, nextRingIn: 1.35, walkPhase: 0, hitstop: 0, shake: 0, sparks: [],
+    banner: 'التحام الصفوف!', bannerTimer: 1.1, done: false
   };
-  document.getElementById('battleTitle').textContent = defending ? `دفاع ${from.name}` : `ميدان: ${from.name} ← ${enemy.name}`;
-  document.getElementById('battleLog').textContent = 'انتظر الدائرة في المنتصف واضغط (صد) خلال ثانية تقريباً!';
+  document.getElementById('battleTitle').textContent = defending ? `دفاع ${from.name}` : `ملحمة: ${from.name} ← ${enemy.name}`;
+  document.getElementById('battleLog').textContent = `جيشك (${pTroops}) يشتبك مع ${LEADERS[enemy.leader].name} (${eTroops}) — صدّ الدائرة في المنتصف.`;
   document.getElementById('battleModal').classList.add('show');
   lastTs = performance.now();
   cancelAnimationFrame(animId);
@@ -546,19 +583,20 @@ function finishBattle(playerWon) {
   if (arena.done) return;
   arena.done = true;
   arena.banner = playerWon ? 'نصر في الميدان!' : 'سقطت في الميدان!';
-  arena.bannerTimer = 1.6;
+  arena.bannerTimer = 1.5;
   const cityA = getCity(arena.fromId), cityB = getCity(arena.enemyId);
   const eL = LEADERS[arena.enemyLeader];
+  const aliveP = arena.allies.filter(u => u.hp > 0).length;
   const aliveE = arena.enemies.filter(u => u.hp > 0).length;
-  const remP = Math.max(1, Math.round((arena.pHp / arena.pMaxHp) * arena.pMax));
+  const remP = Math.max(1, Math.round((aliveP / arena.allies.length) * arena.pMax));
   const remE = Math.max(2, Math.round((aliveE / arena.enemies.length) * arena.eMax));
 
   if (!arena.defending) {
     if (playerWon) {
       cityA.troops = Math.max(1, cityA.troops - remP);
-      cityB.owner = 'player'; cityB.leader = state.leader; cityB.troops = Math.max(3, remP);
-      addLog(`فتح ${cityB.name} من منظور المقاتل!`); selectedId = cityB.id;
-    } else { cityA.troops = 1; cityB.troops = remE; addLog(`قوات ${eL.name} سحقت هجومك على ${cityB.name}.`); }
+      cityB.owner = 'player'; cityB.leader = selectedLeader; cityB.troops = Math.max(3, remP);
+      addLog(`فتح ${cityB.name} بعد ملحمة طويلة!`); selectedId = cityB.id;
+    } else { cityA.troops = 1; cityB.troops = remE; addLog(`قوات ${eL.name} صمدت أمام ${cityB.name}.`); }
   } else {
     if (playerWon) { cityA.troops = Math.max(2, remP); cityB.troops = 2; addLog(`صددت غارة ${eL.name} عن ${cityA.name}!`); }
     else { cityA.owner = 'enemy'; cityA.leader = eL.bloc==='west'?'caesar':'genghis'; cityA.troops = Math.max(4, remE); addLog(`سقطت ${cityA.name} في غارة ${eL.name}!`); }
@@ -566,14 +604,38 @@ function finishBattle(playerWon) {
   setTimeout(() => {
     cancelAnimationFrame(animId); arena = null;
     document.getElementById('battleModal').classList.remove('show'); renderAll();
-  }, 1150);
+  }, 1100);
 }
 
+// توقيت الصد المطلوب: أحمر 0.25ث، أصفر 0.5ث، أخضر 1.0ث
 function spawnEnemyRing() {
   const r = Math.random();
-  if (r < 0.34) return { kind:'red', label:'أحمر (دقيق)', timer:0.85, max:0.85, dmg:34, radius:34, color:'#ef4444', parried:false };
-  if (r < 0.70) return { kind:'yellow', label:'أصفر (متوسط)', timer:1.05, max:1.05, dmg:24, radius:52, color:'#eab308', parried:false };
-  return { kind:'green', label:'أخضر (واسع)', timer:1.25, max:1.25, dmg:17, radius:72, color:'#22c55e', parried:false };
+  if (r < 0.34) return { kind:'red', label:'أحمر (0.25ث)', timer:0.25, max:0.25, dmg:28, radius:34, color:'#ef4444', parried:false };
+  if (r < 0.70) return { kind:'yellow', label:'أصفر (0.5ث)', timer:0.50, max:0.50, dmg:20, radius:52, color:'#eab308', parried:false };
+  return { kind:'green', label:'أخضر (1.0ث)', timer:1.00, max:1.00, dmg:14, radius:72, color:'#22c55e', parried:false };
+}
+
+function stepSideAI(units, foes, dt, isPlayer) {
+  const aliveFoes = foes.filter(f => f.hp > 0);
+  if (!aliveFoes.length) return;
+  for (const u of units) {
+    if (u.hp <= 0) continue;
+    const target = aliveFoes[Math.floor(Math.random() * aliveFoes.length)];
+    const dz = target.z - u.z, dx = target.x - u.x;
+    const spd = (isPlayer && arena.order === 'flank' ? 0.11 : 0.065) * dt;
+    if (Math.abs(dz) > 0.13) u.z += Math.sign(dz) * spd;
+    if (Math.abs(dx) > 0.08) u.x += Math.sign(dx) * spd * 0.7;
+    u.cd -= dt;
+    if (u.atkTimer > 0) u.atkTimer -= dt;
+    if (Math.abs(dz) <= 0.17 && u.cd <= 0) {
+      u.cd = 1.25 + Math.random() * 1.1;
+      u.atkTimer = 0.28;
+      target.hp -= isPlayer ? 13 : 11;
+      if (isPlayer) arena.eTroops = Math.max(0, arena.eTroops - (Math.random() < 0.22 ? 1 : 0));
+      else arena.pTroops = Math.max(0, arena.pTroops - (Math.random() < 0.2 ? 1 : 0));
+      if (Math.random() < 0.22) SFX.clash(false);
+    }
+  }
 }
 
 function stepArena(dt) {
@@ -581,101 +643,72 @@ function stepArena(dt) {
   if (arena.bannerTimer > 0) arena.bannerTimer -= dt;
   if (arena.pAtkTimer > 0) arena.pAtkTimer -= dt;
   if (arena.pGuardWindow > 0) arena.pGuardWindow -= dt;
-  arena.walkPhase += dt * (arena.order === 'flank' ? 7.5 : 4.6);
+  arena.walkPhase += dt * (arena.order === 'flank' ? 7.2 : 4.4);
 
-  // حركة وتقاتل صفوف الأعداء الأقوى
-  for (const e of arena.enemies) {
-    if (e.hp <= 0) continue;
-    const speed = arena.order === 'hold' ? 0.03 : 0.09;
-    e.z = Math.min(0.84, e.z + speed * dt);
-    if (e.atkTimer > 0) e.atkTimer -= dt;
-    e.cd -= dt;
-    if (e.z > 0.62 && e.cd <= 0) {
-      e.cd = 1.15 + Math.random() * 0.75;
-      e.atkTimer = 0.28;
-      arena.pHp = Math.max(0, arena.pHp - (e.isChampion ? 12 : 7));
-      if (Math.random() < 0.35) SFX.hit();
-    }
-  }
+  stepSideAI(arena.allies, arena.enemies, dt, true);
+  stepSideAI(arena.enemies, arena.allies, dt, false);
 
-  // دائرة الصد الفورية (~1 ثانية)
   if (!arena.ring) {
     arena.nextRingIn -= dt;
-    if (arena.nextRingIn <= 0) {
-      arena.ring = spawnEnemyRing();
-      arena.nextRingIn = 1.45 + Math.random() * 0.8;
-      SFX.swing();
-    }
+    if (arena.nextRingIn <= 0) { arena.ring = spawnEnemyRing(); arena.nextRingIn = 1.5 + Math.random() * 0.7; SFX.swing(); }
   } else {
     arena.ring.timer -= dt;
     if (arena.ring.timer <= 0) {
       if (!arena.ring.parried) {
         arena.pHp = Math.max(0, arena.pHp - arena.ring.dmg);
-        arena.hitstop = 0.06; arena.shake = 1.15; SFX.hit();
+        arena.hitstop = 0.06; arena.shake = 1.1; SFX.hit();
         spawnSparks(bCanvas.width / 2, bCanvas.height * 0.48, arena.ring.color, 26);
-        document.getElementById('battleLog').textContent = `فاتك صدّ الدائرة (${arena.ring.label}) — ضرر ${arena.ring.dmg}!`;
+        document.getElementById('battleLog').textContent = `فاتك صدّ ${arena.ring.label} — ضرر ${arena.ring.dmg}!`;
       }
       arena.ring = null;
     }
   }
 
   const aliveE = arena.enemies.filter(u => u.hp > 0).length;
-  if (!arena.done && (aliveE === 0 || arena.pHp <= 0)) finishBattle(aliveE === 0);
+  const aliveP = arena.allies.filter(u => u.hp > 0).length;
+  if (!arena.done && (aliveE === 0 || aliveP === 0 || arena.pHp <= 0)) finishBattle(aliveE === 0 && arena.pHp > 0);
 }
 
-function drawEnemy1P(e) {
-  const cx = bCanvas.width / 2;
-  const horizon = 138;
-  const t = (e.z - 0.30) / 0.56;
-  const scale = 0.55 + t * 1.15;
-  const x = cx + e.x * bCanvas.width * (0.45 + t * 0.65);
-  const y = horizon + t * (bCanvas.height - horizon - 55) + Math.sin(arena.walkPhase + e.bob) * 5 * scale;
+function drawFighter1P(u, color, emblem) {
+  const cx = bCanvas.width / 2, horizon = 136;
+  const t = Math.max(0, Math.min(1.15, (u.z - 0.25) / 0.72));
+  const scale = 0.48 + t * 1.05;
+  const x = cx + u.x * bCanvas.width * (0.48 + t * 0.65);
+  const y = horizon + t * (bCanvas.height - horizon - 54) + Math.sin(arena.walkPhase + u.bob) * 4.5 * scale;
 
   bCtx.save(); bCtx.translate(x, y);
   bCtx.fillStyle = 'rgba(0,0,0,.45)';
-  bCtx.beginPath(); bCtx.ellipse(0, 14*scale, 28*scale, 8*scale, 0, 0, Math.PI*2); bCtx.fill();
-  bCtx.fillStyle = e.isChampion ? '#7f1d1d' : '#991b1b';
-  bCtx.fillRect(-18*scale, -62*scale, 36*scale, 70*scale);
-  bCtx.fillStyle = '#334155';
-  bCtx.fillRect(-13*scale, -54*scale, 26*scale, 38*scale);
-  bCtx.fillStyle = '#d4af37';
-  bCtx.beginPath(); bCtx.arc(0, -76*scale, 15*scale, 0, Math.PI*2); bCtx.fill();
-
-  const sw = e.atkTimer > 0 ? 0.95 : -0.35;
-  bCtx.save(); bCtx.translate(22*scale, -42*scale); bCtx.rotate(sw);
-  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -4*scale, 64*scale, 8*scale);
-  bCtx.restore();
-  bCtx.restore();
+  bCtx.beginPath(); bCtx.ellipse(0, 14*scale, 26*scale, 7.5*scale, 0, 0, Math.PI*2); bCtx.fill();
+  const g = bCtx.createLinearGradient(-18*scale, -64*scale, 18*scale, 10*scale);
+  g.addColorStop(0, '#475569'); g.addColorStop(0.5, color); g.addColorStop(1, '#0f172a');
+  bCtx.fillStyle = g; bCtx.fillRect(-17*scale, -62*scale, 34*scale, 68*scale);
+  drawEmblem(bCtx, emblem, 11*scale);
+  bCtx.fillStyle = '#d9b24c'; bCtx.beginPath(); bCtx.arc(0, -76*scale, 13.5*scale, 0, Math.PI*2); bCtx.fill();
+  const sw = u.atkTimer > 0 ? (u.side === 'p' ? -1.05 : 1.05) : (u.side === 'p' ? 0.35 : -0.35);
+  bCtx.save(); bCtx.translate((u.side === 'p' ? -18 : 18)*scale, -40*scale); bCtx.rotate(sw);
+  bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(0, -3.5*scale, 58*scale, 7*scale);
+  bCtx.restore(); bCtx.restore();
 }
 
 function drawFirstPersonWeapon() {
   const w = bCanvas.width, h = bCanvas.height;
-  const bobX = Math.cos(arena.walkPhase * 0.5) * 14;
-  const bobY = Math.abs(Math.sin(arena.walkPhase)) * 10;
-  const pL = LEADERS[state.leader];
-
-  // درع يسار الشاشة (أو يرتفع للمنتصف عند الصد)
+  const bobX = Math.cos(arena.walkPhase * 0.5) * 14, bobY = Math.abs(Math.sin(arena.walkPhase)) * 10;
+  const pL = LEADERS[selectedLeader];
   const guarding = arena.pGuardWindow > 0;
   const sx = guarding ? w * 0.42 : w * 0.22 + bobX * 0.5;
   const sy = guarding ? h * 0.62 : h * 0.78 + bobY;
   bCtx.save(); bCtx.translate(sx, sy);
-  bCtx.fillStyle = guarding ? 'rgba(56,189,248,.42)' : 'rgba(20,35,48,.78)';
-  bCtx.strokeStyle = guarding ? '#7dd3fc' : '#d4af37';
-  bCtx.lineWidth = 5;
-  bCtx.beginPath(); bCtx.arc(0, 0, 92, Math.PI * 0.75, Math.PI * 2.15); bCtx.closePath();
-  bCtx.fill(); bCtx.stroke();
-  bCtx.restore();
+  bCtx.fillStyle = guarding ? 'rgba(56,189,248,.42)' : 'rgba(20,35,48,.82)';
+  bCtx.strokeStyle = guarding ? '#7dd3fc' : '#d9b24c'; bCtx.lineWidth = 5;
+  bCtx.beginPath(); bCtx.arc(0, 0, 96, Math.PI * 0.75, Math.PI * 2.15); bCtx.closePath();
+  bCtx.fill(); bCtx.stroke(); drawEmblem(bCtx, pL.emblem, 34); bCtx.restore();
 
-  // سيف يمين الشاشة (منظور المقاتل)
   const atk = arena.pAtkTimer > 0;
   const slashAngle = atk ? (arena.pAtkKind === 'over' ? -0.95 : arena.pAtkKind === 'side' ? -1.45 : -1.2) : -0.22;
-  const kx = w * 0.74 - bobX * 0.6;
-  const ky = h * 0.84 + bobY;
-  bCtx.save(); bCtx.translate(kx, ky); bCtx.rotate(slashAngle);
+  bCtx.save(); bCtx.translate(w * 0.74 - bobX * 0.6, h * 0.84 + bobY); bCtx.rotate(slashAngle);
   bCtx.fillStyle = '#e2e8f0'; bCtx.fillRect(-10, -240, 20, 220);
   bCtx.fillStyle = pL.color; bCtx.fillRect(-38, -28, 76, 16);
-  bCtx.fillStyle = '#d4af37'; bCtx.fillRect(-11, 14, 22, 54);
-  bCtx.restore();
+  bCtx.fillStyle = '#d9b24c'; bCtx.fillRect(-11, 14, 22, 54); bCtx.restore();
 }
 
 function loopBattle(ts) {
@@ -687,18 +720,20 @@ function loopBattle(ts) {
   const sy = arena.shake > 0 ? (Math.random()-0.5)*arena.shake*11 : 0;
   bCtx.save(); bCtx.translate(sx, sy);
 
-  // سماء وأفق ساحة القتال من منظور الشخص الأول
   const sky = bCtx.createLinearGradient(0, 0, 0, 148);
-  sky.addColorStop(0, '#07111a'); sky.addColorStop(1, '#3b2518');
+  sky.addColorStop(0, '#07111a'); sky.addColorStop(0.65, '#3b2518'); sky.addColorStop(1, '#7c4a27');
   bCtx.fillStyle = sky; bCtx.fillRect(-30,-30,bCanvas.width+60,180);
   const ground = bCtx.createLinearGradient(0, 140, 0, bCanvas.height);
-  ground.addColorStop(0, '#17271d'); ground.addColorStop(1, '#2a3f28');
+  ground.addColorStop(0, '#1e2c20'); ground.addColorStop(1, '#2f422a');
   bCtx.fillStyle = ground; bCtx.fillRect(-30,140,bCanvas.width+60,bCanvas.height-110);
 
-  // أعداء مرتبون بالعمق
-  arena.enemies.filter(e => e.hp > 0).sort((a,b) => a.z - b.z).forEach(drawEnemy1P);
+  const pL = LEADERS[selectedLeader], eL = LEADERS[arena.enemyLeader];
+  const all = [
+    ...arena.enemies.filter(e=>e.hp>0).map(e=>({u:e, c:'#991b1b', em:eL.emblem})),
+    ...arena.allies.filter(a=>a.hp>0).map(a=>({u:a, c:pL.color, em:pL.emblem}))
+  ].sort((a,b)=>a.u.z - b.u.z);
+  all.forEach(item => drawFighter1P(item.u, item.c, item.em));
 
-  // دائرة الصد الفورية في منتصف منظور المقاتل
   if (arena.ring) {
     const cx = bCanvas.width / 2, cy = bCanvas.height * 0.44;
     const ratio = Math.max(0.25, arena.ring.timer / arena.ring.max);
@@ -713,22 +748,21 @@ function loopBattle(ts) {
   }
 
   drawFirstPersonWeapon();
-
   arena.sparks.forEach(sp => { sp.x+=sp.vx; sp.y+=sp.vy; sp.vy+=0.25; sp.life-=0.045; bCtx.fillStyle=sp.color; bCtx.globalAlpha=Math.max(0,sp.life); bCtx.fillRect(sp.x,sp.y,6,6); });
   bCtx.globalAlpha = 1; arena.sparks = arena.sparks.filter(sp => sp.life > 0);
 
-  // شريط صحتك وعداد الأعداء
   const aliveE = arena.enemies.filter(e => e.hp > 0).length;
-  bCtx.fillStyle = 'rgba(0,0,0,.65)'; bCtx.fillRect(24, 18, 260, 18);
-  bCtx.fillStyle = '#22c55e'; bCtx.fillRect(24, 18, 260 * (arena.pHp / arena.pMaxHp), 18);
+  const aliveP = arena.allies.filter(a => a.hp > 0).length;
+  bCtx.fillStyle = 'rgba(0,0,0,.65)'; bCtx.fillRect(24, 18, 270, 18);
+  bCtx.fillStyle = '#22c55e'; bCtx.fillRect(24, 18, 270 * (arena.pHp / arena.pMaxHp), 18);
   bCtx.fillStyle = '#fff'; bCtx.font = 'bold 14px Tahoma'; bCtx.textAlign = 'left';
-  bCtx.fillText(`صحتك: ${arena.pHp}/${arena.pMaxHp}`, 32, 32);
+  bCtx.fillText(`صحتك: ${arena.pHp}/${arena.pMaxHp} • جنودك: ${aliveP}`, 32, 32);
   bCtx.textAlign = 'right';
-  bCtx.fillText(`الأعداء المتبقون: ${aliveE}`, bCanvas.width - 24, 32);
+  bCtx.fillText(`أعداء الميدان: ${aliveE} (الجيش: ${arena.eTroops})`, bCanvas.width - 24, 32);
 
   if (arena.bannerTimer > 0) {
     bCtx.fillStyle = 'rgba(0,0,0,.72)'; bCtx.fillRect(bCanvas.width/2 - 170, 190, 340, 60);
-    bCtx.strokeStyle = '#d4af37'; bCtx.strokeRect(bCanvas.width/2 - 170, 190, 340, 60);
+    bCtx.strokeStyle = '#d9b24c'; bCtx.strokeRect(bCanvas.width/2 - 170, 190, 340, 60);
     bCtx.fillStyle = '#f8dc75'; bCtx.font = 'bold 28px Tahoma'; bCtx.textAlign = 'center';
     bCtx.fillText(arena.banner, bCanvas.width/2, 229);
   }
@@ -742,12 +776,13 @@ function doAttack(kind) {
   arena.pAtkTimer = 0.28; arena.pAtkKind = kind; SFX.swing();
   const target = arena.enemies.find(e => e.hp > 0);
   if (target) {
-    const dmg = kind === 'over' ? 42 : kind === 'side' ? 34 : 28;
+    const dmg = kind === 'over' ? 32 : kind === 'side' ? 25 : 21;
     target.hp -= dmg;
+    arena.eTroops = Math.max(0, arena.eTroops - 1);
     arena.shake = 0.55;
     spawnSparks(bCanvas.width / 2, bCanvas.height * 0.45, '#ffd166', 18);
     SFX.clash(false);
-    document.getElementById('battleLog').textContent = `ضربة (${kind === 'over' ? 'علوية' : kind === 'side' ? 'جانبية' : 'أفقية'}) أوقعت ${dmg} على العدو.`;
+    document.getElementById('battleLog').textContent = `ضربة (${kind === 'over' ? 'علوية' : kind === 'side' ? 'جانبية' : 'أفقية'}) مع صفوفك!`;
   }
 }
 
@@ -759,15 +794,14 @@ document.getElementById('btnGuard').onclick = () => {
   arena.pGuardWindow = 0.65;
   if (arena.ring && !arena.ring.parried) {
     arena.ring.parried = true;
-    arena.hitstop = 0.09; arena.shake = 0.9;
-    SFX.clash(true);
+    arena.hitstop = 0.09; arena.shake = 0.9; SFX.clash(true);
     spawnSparks(bCanvas.width / 2, bCanvas.height * 0.44, '#7dd3fc', 36);
-    arena.enemies.forEach(e => { if (e.hp > 0) { e.hp -= 24; e.z = Math.max(0.32, e.z - 0.14); } });
-    document.getElementById('battleLog').textContent = `صد مثالي لدائرة ${arena.ring.label}! ارتد الأعداء وتلقوا ضرراً.`;
+    arena.enemies.forEach(e => { if (e.hp > 0) { e.hp -= 22; e.z = Math.max(0.32, e.z - 0.12); } });
+    document.getElementById('battleLog').textContent = `صد مثالي لـ ${arena.ring.label}! صفوفك تضغط على العدو.`;
     arena.ring = null;
   } else {
     SFX.swing();
-    document.getElementById('battleLog').textContent = 'رفعت الدرع — انتظر ظهور الدائرة لتفادي الضربة.';
+    document.getElementById('battleLog').textContent = 'رفعت الدرع — انتظر الدائرة.';
   }
 };
 
@@ -832,9 +866,10 @@ document.getElementById('endTurnBtn').onclick = () => {
   runLiveRaidAI();
 };
 document.getElementById('resetBtn').onclick = resetGame;
+document.getElementById('menuBtn').onclick = () => document.getElementById('splash').classList.remove('hide');
+document.getElementById('playBtn').onclick = () => { document.getElementById('splash').classList.add('hide'); resize(); renderAll(); };
 window.addEventListener('resize', () => { resize(); drawMap(); });
 
-// غارات ذكاء اصطناعي مستقلة عن إنهاء الدور
 setInterval(() => {
   if (!state || arena) return;
   state.cities.filter(c => c.owner === 'enemy').forEach(c => c.troops += 1);
@@ -842,6 +877,9 @@ setInterval(() => {
   renderAll();
 }, 14000);
 
-resize(); resetGame();
+buildSplashLeaders();
+resize();
+resetGame();
 </script>
 </body>
+</html>
